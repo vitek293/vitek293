@@ -188,18 +188,17 @@ class Slicer(
                     seg.add(sx); seg.add(sy); seg.add(ex); seg.add(ey)
                 }
             }
-            val contours = chain(seg, z)
-            openTotal += lastOpenCount
+            val (contours, open) = chain(seg)
+            openTotal += open
             layers.add(Layer(z, contours))
         }
         return Result(layers, minZ, maxZ, openTotal)
     }
 
-    private var lastOpenCount = 0
-
-    private fun chain(seg: FloatList, z: Float): List<Vec2Array> {
+    /** Chains directed segments into closed polygons; also reports the open ones that were dropped. */
+    private fun chain(seg: FloatList): Pair<List<Vec2Array>, Int> {
         val n = seg.size / 4
-        if (n == 0) { lastOpenCount = 0; return emptyList() }
+        if (n == 0) return emptyList<Vec2Array>() to 0
         val used = BooleanArray(n)
         val cell = tolerance * 2f
         val grid = HashMap<Long, MutableList<Int>>(n * 2)
@@ -232,6 +231,7 @@ class Slicer(
         }
 
         val out = ArrayList<Vec2Array>()
+        var openCount = 0
         val pts = FloatList(256)
         for (start in 0 until n) {
             if (used[start]) continue
@@ -255,11 +255,10 @@ class Slicer(
                 endY = seg.data[next * 4 + 3]
                 pts.add(seg.data[next * 4]); pts.add(seg.data[next * 4 + 1])
             }
-            if (!closed) { lastOpenCount += 1; continue }
+            if (!closed) { openCount++; continue }
             if (pts.size >= 6) out.add(Vec2Array(simplify(pts.toArray(), tolerance * 0.5f)))
         }
-        lastOpenCount = 0
-        return out
+        return out to openCount
     }
 
     private companion object {

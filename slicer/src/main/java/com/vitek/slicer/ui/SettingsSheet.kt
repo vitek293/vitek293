@@ -36,7 +36,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -51,16 +50,14 @@ import kotlin.math.roundToInt
 @Composable
 fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
     val settings = viewModel.settings
-    var version by remember { mutableIntStateOf(0) }
     fun edit(block: ModelStore.Settings.() -> Unit) {
         viewModel.updateSettings(block)
-        version++
     }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         containerColor = Surface,
-        contentColor = TextPrimary,
+        contentColor = TextMain,
     ) {
         Column(
             Modifier
@@ -70,12 +67,12 @@ fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
                 .navigationBarsPadding()
                 .imePadding(),
         ) {
-            Text("Настройки печати", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+            Text("Настройки печати", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = TextMain)
             Spacer(Modifier.height(4.dp))
             Text(
                 "Профиль выбирается один раз, дальше его можно менять под материал и задачу.",
                 fontSize = 12.sp,
-                color = TextSecondary,
+                color = TextDim,
             )
             Spacer(Modifier.height(20.dp))
 
@@ -103,7 +100,7 @@ fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
                 Text(
                     "${preset.bedX.toInt()}×${preset.bedY.toInt()}×${preset.bedZ.toInt()} мм · сопло ${preset.nozzle} °C · стол ${preset.bed} °C",
                     fontSize = 11.sp,
-                    color = TextSecondary,
+                    color = TextDim,
                 )
             }
 
@@ -119,7 +116,7 @@ fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
             Text(
                 "слой ${"%.2f".format(q.layerHeight)} мм · стенки ${q.walls} · заполнение ${(q.infill * 100).toInt()}% · ${q.speed.toInt()} мм/с",
                 fontSize = 11.sp,
-                color = TextSecondary,
+                color = TextDim,
             )
 
             Spacer(Modifier.height(22.dp))
@@ -130,7 +127,7 @@ fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
                 checked = settings.supports,
             ) { edit { supports = it } }
             Spacer(Modifier.height(2.dp))
-            Text("Кайма первого слоя", fontSize = 13.sp, color = TextPrimary)
+            Text("Кайма первого слоя", fontSize = 13.sp, color = TextMain)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Slider(
                     value = settings.brim,
@@ -141,20 +138,20 @@ fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
                     colors = SliderDefaults.colors(
                         thumbColor = Orange,
                         activeTrackColor = Orange,
-                        inactiveTrackColor = SurfaceHigh,
+                        inactiveTrackColor = CardHigh,
                     ),
                 )
                 Spacer(Modifier.width(10.dp))
                 Text(
                     if (settings.brim <= 0f) "нет" else "${"%.1f".format(settings.brim)} мм",
                     fontSize = 12.sp,
-                    color = TextSecondary,
+                    color = TextDim,
                     modifier = Modifier.width(56.dp),
                 )
             }
 
             Spacer(Modifier.height(14.dp))
-            Text("Высота слоя, мм", fontSize = 13.sp, color = TextPrimary)
+            Text("Высота слоя, мм", fontSize = 13.sp, color = TextMain)
             Slider(
                 value = settings.layerHeight.takeIf { it > 0f } ?: q.layerHeight,
                 onValueChange = { v -> edit { layerHeight = (v * 100).roundToInt() / 100f } },
@@ -163,14 +160,14 @@ fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
                 colors = SliderDefaults.colors(
                     thumbColor = Orange,
                     activeTrackColor = Orange,
-                    inactiveTrackColor = SurfaceHigh,
+                    inactiveTrackColor = CardHigh,
                 ),
             )
 
             Text(
                 "Заполнение: ${(((settings.infill.takeIf { it > 0f } ?: q.infill)) * 100).roundToInt()}%",
                 fontSize = 13.sp,
-                color = TextPrimary,
+                color = TextMain,
             )
             Slider(
                 value = settings.infill.takeIf { it > 0f } ?: q.infill,
@@ -180,14 +177,14 @@ fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
                 colors = SliderDefaults.colors(
                     thumbColor = Orange,
                     activeTrackColor = Orange,
-                    inactiveTrackColor = SurfaceHigh,
+                    inactiveTrackColor = CardHigh,
                 ),
             )
 
             Text(
                 "Стенки: ${settings.walls.takeIf { it > 0 } ?: q.walls}",
                 fontSize = 13.sp,
-                color = TextPrimary,
+                color = TextMain,
             )
             Slider(
                 value = (settings.walls.takeIf { it > 0 } ?: q.walls).toFloat(),
@@ -197,19 +194,19 @@ fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
                 colors = SliderDefaults.colors(
                     thumbColor = Orange,
                     activeTrackColor = Orange,
-                    inactiveTrackColor = SurfaceHigh,
+                    inactiveTrackColor = CardHigh,
                 ),
             )
 
             Spacer(Modifier.height(12.dp))
-            Surface(shape = RoundedCornerShape(12.dp), color = SurfaceHigh) {
+            Surface(shape = RoundedCornerShape(12.dp), color = CardHigh) {
                 Text(
                     "G-code совместим с Marlin (Ender-3, Prusa, Anycubic, Bambu в режиме Marlin). " +
                         "Файл сохраняется в память приложения — отправьте его на принтер через Wi-Fi, " +
                         "OctoPrint или флешку.",
                     modifier = Modifier.padding(12.dp),
                     fontSize = 11.sp,
-                    color = TextSecondary,
+                    color = TextDim,
                 )
             }
 
@@ -235,6 +232,7 @@ private fun SectionTitle(text: String) {
     Spacer(Modifier.height(8.dp))
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun FlowRow(
     items: List<Pair<String, String>>,
@@ -253,9 +251,9 @@ private fun FlowRow(
                         shape = RoundedCornerShape(12.dp),
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = OrangeDim,
-                            selectedLabelColor = TextPrimary,
-                            containerColor = SurfaceHigh,
-                            labelColor = TextSecondary,
+                            selectedLabelColor = TextMain,
+                            containerColor = CardHigh,
+                            labelColor = TextDim,
                         ),
                     )
                 }
@@ -269,8 +267,8 @@ private fun FlowRow(
 private fun ToggleRow(title: String, subtitle: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 14.sp, color = TextPrimary)
-            Text(subtitle, fontSize = 11.sp, color = TextSecondary)
+            Text(title, fontSize = 14.sp, color = TextMain)
+            Text(subtitle, fontSize = 11.sp, color = TextDim)
         }
         Switch(
             checked = checked,
@@ -278,15 +276,19 @@ private fun ToggleRow(title: String, subtitle: String, checked: Boolean, onChang
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Bg,
                 checkedTrackColor = Orange,
-                uncheckedThumbColor = TextSecondary,
-                uncheckedTrackColor = SurfaceHigh,
+                uncheckedThumbColor = TextDim,
+                uncheckedTrackColor = CardHigh,
             ),
         )
     }
 }
 
 @Composable
-private fun NumberField(label: String, value: Float, onChange: (Float) -> Unit) {
+private fun androidx.compose.foundation.layout.RowScope.NumberField(
+    label: String,
+    value: Float,
+    onChange: (Float) -> Unit,
+) {
     var text by remember(value) { mutableFloatStateOf(value) }
     androidx.compose.material3.OutlinedTextField(
         value = if (text == text.roundToInt().toFloat()) text.roundToInt().toString() else text.toString(),

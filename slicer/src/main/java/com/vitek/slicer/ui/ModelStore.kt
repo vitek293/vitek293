@@ -25,15 +25,15 @@ object ModelStore {
     /** Display name for a content:// or file:// uri. */
     fun displayName(context: Context, uri: Uri): String {
         if (uri.scheme == "content") {
+            // Note: a shared file can have no name in the resolver; fall back to the uri path.
+            var name: String? = null
             runCatching {
                 context.contentResolver.query(uri, null, null, null, null)?.use { c ->
                     val idx = c.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                    if (idx >= 0 && c.moveToFirst()) {
-                        val name = c.getString(idx)
-                        if (!name.isNullOrBlank()) return name
-                    }
+                    if (idx >= 0 && c.moveToFirst()) name = c.getString(idx)
                 }
             }
+            if (!name.isNullOrBlank()) return name!!
         }
         return uri.lastPathSegment?.substringAfterLast('/') ?: "model.stl"
     }

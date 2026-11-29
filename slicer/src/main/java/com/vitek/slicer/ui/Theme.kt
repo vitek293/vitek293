@@ -9,10 +9,10 @@ val Orange = Color(0xFFF28C28)
 val OrangeLight = Color(0xFFF7B455)
 val OrangeDim = Color(0xFF9C6420)
 val Bg = Color(0xFF0F1115)
-val Surface = Color(0xFF171A21)
-val SurfaceHigh = Color(0xFF1F232C)
-val TextPrimary = Color(0xFFF2F3F5)
-val TextSecondary = Color(0xFF9AA1AC)
+val Card = Color(0xFF171A21)
+val CardHigh = Color(0xFF1F232C)
+val TextMain = Color(0xFFF2F3F5)
+val TextDim = Color(0xFF9AA1AC)
 val AccentBlue = Color(0xFF6E8CB0)
 
 private val scheme = darkColorScheme(
@@ -21,11 +21,11 @@ private val scheme = darkColorScheme(
     primaryContainer = OrangeDim,
     secondary = OrangeLight,
     background = Bg,
-    onBackground = TextPrimary,
-    surface = Surface,
-    onSurface = TextPrimary,
-    surfaceVariant = SurfaceHigh,
-    onSurfaceVariant = TextSecondary,
+    onBackground = TextMain,
+    surface = Card,
+    onSurface = TextMain,
+    surfaceVariant = CardHigh,
+    onSurfaceVariant = TextDim,
     outline = Color(0xFF3A404B),
 )
 

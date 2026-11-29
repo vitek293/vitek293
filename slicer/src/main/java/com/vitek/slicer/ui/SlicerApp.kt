@@ -29,7 +29,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Print
 import androidx.compose.material.icons.filled.Settings
@@ -41,7 +40,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -51,11 +49,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.asImageBitmap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -142,7 +142,7 @@ fun SlicerApp(initialUri: Uri?, viewModel: SlicerViewModel = viewModel()) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     CircularProgressIndicator(color = Orange)
                     Spacer(Modifier.height(12.dp))
-                    Text(state.loadingMessage.ifEmpty { "Загрузка…" }, color = TextSecondary)
+                    Text(state.loadingMessage.ifEmpty { "Загрузка…" }, color = TextDim)
                 }
             }
         }
@@ -162,22 +162,22 @@ private fun TopBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text("ОртоСлайсер", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+            Text("ОртоСлайсер", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextMain)
             Text(
                 modelName ?: "STL · OBJ · 3MF → G-code, всё на телефоне",
                 fontSize = 12.sp,
-                color = TextSecondary,
+                color = TextDim,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
         if (hasModel) {
             IconButton(onClick = onClose) {
-                Icon(Icons.Default.Close, contentDescription = "Закрыть модель", tint = TextSecondary)
+                Icon(Icons.Default.Close, contentDescription = "Закрыть модель", tint = TextDim)
             }
         }
         IconButton(onClick = onSettings) {
-            Icon(Icons.Default.Settings, contentDescription = "Настройки", tint = TextPrimary)
+            Icon(Icons.Default.Settings, contentDescription = "Настройки", tint = TextMain)
         }
         Spacer(Modifier.width(4.dp))
         Button(
@@ -195,10 +195,9 @@ private fun TopBar(
 @Composable
 private fun ModelCard(state: SlicerUiState, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().clip(CardShape).clickable { onOpen() },
         shape = CardShape,
-        color = Surface,
-        onClick = onOpen,
+        color = Card,
     ) {
         Box(Modifier.fillMaxSize()) {
             val thumb = state.thumbnail
@@ -223,12 +222,12 @@ private fun ModelCard(state: SlicerUiState, onOpen: () -> Unit, modifier: Modifi
                         modifier = Modifier.size(48.dp),
                     )
                     Spacer(Modifier.height(12.dp))
-                    Text("Откройте 3D-модель", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                    Text("Откройте 3D-модель", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
                     Spacer(Modifier.height(6.dp))
                     Text(
                         "STL, OBJ или 3MF — файл из «Загрузок», мессенджера или флешки",
                         fontSize = 13.sp,
-                        color = TextSecondary,
+                        color = TextDim,
                         textAlign = TextAlign.Center,
                     )
                 }
@@ -236,11 +235,11 @@ private fun ModelCard(state: SlicerUiState, onOpen: () -> Unit, modifier: Modifi
                 ModelInfo(state, Modifier.align(Alignment.BottomStart))
             }
             if (state.loading) {
-                Box(Modifier.fillMaxSize().background(Surface.copy(alpha = 0.75f)), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxSize().background(Card.copy(alpha = 0.75f)), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         CircularProgressIndicator(color = Orange)
                         Spacer(Modifier.height(10.dp))
-                        Text(state.loadingMessage.ifEmpty { "Загрузка…" }, color = TextPrimary, fontSize = 13.sp)
+                        Text(state.loadingMessage.ifEmpty { "Загрузка…" }, color = TextMain, fontSize = 13.sp)
                     }
                 }
             }
@@ -263,7 +262,7 @@ private fun ModelInfo(state: SlicerUiState, modifier: Modifier = Modifier) {
                 state.modelFile?.name ?: model.name,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = TextPrimary,
+                color = TextMain,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -271,12 +270,12 @@ private fun ModelInfo(state: SlicerUiState, modifier: Modifier = Modifier) {
             Text(
                 "${model.format} · ${model.triangleCount} треугольников",
                 fontSize = 11.sp,
-                color = TextSecondary,
+                color = TextDim,
             )
             Text(
                 "${fmt(b.sizeX)}×${fmt(b.sizeY)}×${fmt(b.sizeZ)} мм",
                 fontSize = 11.sp,
-                color = TextSecondary,
+                color = TextDim,
             )
             if (state.result != null) {
                 Text(
@@ -298,12 +297,16 @@ private fun SettingsCard(viewModel: SlicerViewModel, onDetails: () -> Unit) {
     val summary = remember(version) { viewModel.settings.summary() }
     val printer = remember(version) { viewModel.settings.printer() }
     val quality = remember(version) { viewModel.settings.quality() }
-    Surface(modifier = Modifier.fillMaxWidth(), shape = CardShape, color = Surface, onClick = onDetails) {
+    Surface(
+        modifier = Modifier.fillMaxWidth().clip(CardShape).clickable { onDetails() },
+        shape = CardShape,
+        color = Card,
+    ) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.Tune, contentDescription = null, tint = Orange, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Профиль печати", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                Text("Профиль печати", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
                 Spacer(Modifier.weight(1f))
                 Text("изменить", fontSize = 12.sp, color = OrangeLight)
             }
@@ -315,19 +318,19 @@ private fun SettingsCard(viewModel: SlicerViewModel, onDetails: () -> Unit) {
                 if (viewModel.settings.brim > 0f) Chip("кайма")
             }
             Spacer(Modifier.height(10.dp))
-            Text(summary, fontSize = 12.sp, color = TextSecondary)
+            Text(summary, fontSize = 12.sp, color = TextDim)
         }
     }
 }
 
 @Composable
 fun Chip(text: String) {
-    Surface(shape = RoundedCornerShape(10.dp), color = SurfaceHigh) {
+    Surface(shape = RoundedCornerShape(10.dp), color = CardHigh) {
         Text(
             text,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
             fontSize = 11.sp,
-            color = TextPrimary,
+            color = TextMain,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -337,7 +340,7 @@ fun Chip(text: String) {
 @Composable
 private fun ActionCard(state: SlicerUiState, viewModel: SlicerViewModel, onOpen: () -> Unit) {
     val context = LocalContext.current
-    Surface(modifier = Modifier.fillMaxWidth(), shape = CardShape, color = Surface) {
+    Surface(modifier = Modifier.fillMaxWidth(), shape = CardShape, color = Card) {
         Column(Modifier.padding(16.dp)) {
             if (state.slicing) {
                 val p = state.progress
@@ -345,14 +348,14 @@ private fun ActionCard(state: SlicerUiState, viewModel: SlicerViewModel, onOpen:
                     p?.stage ?: "Нарезка…",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = TextPrimary,
+                    color = TextMain,
                 )
                 Spacer(Modifier.height(10.dp))
                 LinearProgressIndicator(
                     progress = { p?.fraction ?: 0f },
                     modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
                     color = Orange,
-                    trackColor = SurfaceHigh,
+                    trackColor = CardHigh,
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
@@ -364,7 +367,7 @@ private fun ActionCard(state: SlicerUiState, viewModel: SlicerViewModel, onOpen:
                         }
                     },
                     fontSize = 12.sp,
-                    color = TextSecondary,
+                    color = TextDim,
                 )
                 Spacer(Modifier.height(12.dp))
                 OutlinedButton(onClick = { viewModel.cancel() }, modifier = Modifier.fillMaxWidth()) {
@@ -389,16 +392,18 @@ private fun ActionCard(state: SlicerUiState, viewModel: SlicerViewModel, onOpen:
                 }
                 if (result != null) {
                     Spacer(Modifier.height(14.dp))
+                    LayerPreviewStrip(state.previewDir)
+                    Spacer(Modifier.height(10.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color(0xFF77C46B), modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("G-code готов", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                        Text("G-code готов", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(
                         "${result.layers} слоёв · ${"%.1f".format(result.filamentMm / 1000f)} м филамента · ~${duration(result.estimatedSeconds)} печати",
                         fontSize = 12.sp,
-                        color = TextSecondary,
+                        color = TextDim,
                     )
                     result.warnings.firstOrNull()?.let {
                         Spacer(Modifier.height(4.dp))
@@ -410,7 +415,7 @@ private fun ActionCard(state: SlicerUiState, viewModel: SlicerViewModel, onOpen:
                             onClick = { shareGcode(context, result.gcodeFile) },
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = SurfaceHigh, contentColor = TextPrimary),
+                            colors = ButtonDefaults.buttonColors(containerColor = CardHigh, contentColor = TextMain),
                         ) {
                             Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
@@ -430,13 +435,86 @@ private fun ActionCard(state: SlicerUiState, viewModel: SlicerViewModel, onOpen:
                     Text(
                         result.gcodeFile.name + " · " + ModelStore.humanSize(result.gcodeFile.length()),
                         fontSize = 11.sp,
-                        color = TextSecondary,
+                        color = TextDim,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
         }
+    }
+}
+
+/**
+ * Horizontal filmstrip of the generated layer previews. Tapping a tile opens it full screen.
+ * Files are plain PNGs written by the slicing core, so this is just disk → bitmap decoding.
+ */
+@Composable
+private fun LayerPreviewStrip(previewDir: File?) {
+    if (previewDir == null) return
+    var files by remember(previewDir) { mutableStateOf(emptyList<File>()) }
+    var opened by remember(previewDir) { mutableStateOf<android.graphics.Bitmap?>(null) }
+    LaunchedEffect(previewDir) {
+        files = withContext(Dispatchers.IO) {
+            previewDir.listFiles { f -> f.extension == "png" }
+                ?.sortedBy { it.name } ?: emptyList()
+        }
+    }
+    if (files.isEmpty()) return
+    Column {
+        Text("Слои", fontSize = 12.sp, color = TextDim, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(8.dp))
+        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(files.size) { index ->
+                val file = files[index]
+                var bitmap by remember(file) { mutableStateOf<android.graphics.Bitmap?>(null) }
+                LaunchedEffect(file) {
+                    bitmap = withContext(Dispatchers.IO) {
+                        runCatching { android.graphics.BitmapFactory.decodeFile(file.absolutePath) }.getOrNull()
+                    }
+                }
+                Column(Modifier.width(92.dp)) {
+                    Surface(
+                        modifier = Modifier.size(92.dp).clip(RoundedCornerShape(10.dp))
+                            .clickable { opened = bitmap },
+                        shape = RoundedCornerShape(10.dp),
+                        color = Bg,
+                    ) {
+                        bitmap?.let {
+                            Image(
+                                bitmap = it.asImageBitmap(),
+                                contentDescription = file.name,
+                                modifier = Modifier.fillMaxSize(),
+                                contentScale = ContentScale.Crop,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        file.nameWithoutExtension.substringAfterLast('_').toIntOrNull()?.plus(1)?.toString()
+                            ?: "слой",
+                        fontSize = 10.sp,
+                        color = TextDim,
+                    )
+                }
+            }
+        }
+    }
+    opened?.let { bmp ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { opened = null },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { opened = null }) { Text("Закрыть") }
+            },
+            text = {
+                Image(
+                    bitmap = bmp.asImageBitmap(),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxWidth(),
+                    contentScale = ContentScale.Fit,
+                )
+            },
+        )
     }
 }
 

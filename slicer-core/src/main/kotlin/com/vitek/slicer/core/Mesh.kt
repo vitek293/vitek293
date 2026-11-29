@@ -74,7 +74,28 @@ object MeshWelder {
 
     fun weld(mesh: Mesh): Welded = weld(mesh.pos, mesh.removable)
 
-    fun weld(src: FloatArray, removableIn: BooleanArray? = null): Welded {
+    fun weld(srcIn: FloatArray, removableIn: BooleanArray? = null): Welded {
+        // "Removable" triangles (PrintTo3D support markers) are not part of the printed model:
+        // drop them before welding so they cannot break the orientation of the real surface.
+        var src = srcIn
+        var removable = removableIn
+        if (removableIn != null) {
+            var count = 0
+            for (i in removableIn.indices) if (!removableIn[i]) count++
+            if (count == 0) return Welded(FloatArray(0), Stats(srcIn.size / 9, 0, 0, 0, srcIn.size / 9))
+            if (count != removableIn.size) {
+                val filtered = FloatArray(count * 9)
+                val flags = BooleanArray(count)
+                var w = 0
+                for (t in removableIn.indices) {
+                    if (removableIn[t]) continue
+                    System.arraycopy(srcIn, t * 9, filtered, w * 9, 9)
+                    w++
+                }
+                src = filtered
+                removable = flags
+            }
+        }
         val triCount = src.size / 9
         if (triCount == 0) return Welded(FloatArray(0), Stats(0, 0, 0, 0, 0))
 
@@ -82,7 +103,6 @@ object MeshWelder {
         var minX = Float.POSITIVE_INFINITY; var minY = Float.POSITIVE_INFINITY; var minZ = Float.POSITIVE_INFINITY
         var maxX = Float.NEGATIVE_INFINITY; var maxY = Float.NEGATIVE_INFINITY; var maxZ = Float.NEGATIVE_INFINITY
         for (t in 0 until triCount) {
-            if (removableIn != null && removableIn[t]) continue
             for (k in 0 until 3) {
                 val b = t * 9 + k * 3
                 val x = src[b]; val y = src[b + 1]; val z = src[b + 2]
@@ -152,7 +172,7 @@ object MeshWelder {
             triIds[w * 3] = vid[t * 3]
             triIds[w * 3 + 1] = vid[t * 3 + 1]
             triIds[w * 3 + 2] = vid[t * 3 + 2]
-            remKeep[w] = removableIn != null && removableIn[t]
+            remKeep[w] = removable != null && removable[t]
             w++
         }
 
