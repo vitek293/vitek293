@@ -454,6 +454,7 @@ private fun LayerPreviewStrip(previewDir: File?) {
     if (previewDir == null) return
     var files by remember(previewDir) { mutableStateOf(emptyList<File>()) }
     var opened by remember(previewDir) { mutableStateOf<android.graphics.Bitmap?>(null) }
+    var openedName by remember(previewDir) { mutableStateOf("") }
     LaunchedEffect(previewDir) {
         files = withContext(Dispatchers.IO) {
             previewDir.listFiles { f -> f.extension == "png" }
@@ -465,7 +466,7 @@ private fun LayerPreviewStrip(previewDir: File?) {
         Text("Слои", fontSize = 12.sp, color = TextDim, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(8.dp))
         androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(files.size) { index ->
+            androidx.compose.foundation.lazy.items(files.size) { index ->
                 val file = files[index]
                 var bitmap by remember(file) { mutableStateOf<android.graphics.Bitmap?>(null) }
                 LaunchedEffect(file) {
@@ -476,7 +477,10 @@ private fun LayerPreviewStrip(previewDir: File?) {
                 Column(Modifier.width(92.dp)) {
                     Surface(
                         modifier = Modifier.size(92.dp).clip(RoundedCornerShape(10.dp))
-                            .clickable { opened = bitmap },
+                            .clickable {
+                                opened = bitmap
+                                openedName = file.name
+                            },
                         shape = RoundedCornerShape(10.dp),
                         color = Bg,
                     ) {
@@ -491,8 +495,7 @@ private fun LayerPreviewStrip(previewDir: File?) {
                     }
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        file.nameWithoutExtension.substringAfterLast('_').toIntOrNull()?.plus(1)?.toString()
-                            ?: "слой",
+                        "слой " + (file.nameWithoutExtension.substringAfterLast('_').toIntOrNull()?.plus(1) ?: "?"),
                         fontSize = 10.sp,
                         color = TextDim,
                     )
@@ -506,6 +509,7 @@ private fun LayerPreviewStrip(previewDir: File?) {
             confirmButton = {
                 androidx.compose.material3.TextButton(onClick = { opened = null }) { Text("Закрыть") }
             },
+            title = { Text(openedName, fontSize = 12.sp, color = TextDim) },
             text = {
                 Image(
                     bitmap = bmp.asImageBitmap(),
