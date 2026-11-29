@@ -5,6 +5,9 @@ on:
     branches: [main, "arena/**"]
   workflow_dispatch:
 
+permissions:
+  contents: write   # нужно, чтобы выложить APK в Releases
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -42,3 +45,21 @@ jobs:
           name: ortho-slicer-debug
           path: slicer/build/outputs/apk/debug/slicer-debug.apk
           if-no-files-found: error
+
+      # Прямая ссылка для телефона: без zip и без распаковки.
+      - name: Publish APK to Releases
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ls -lh slicer/build/outputs/apk/debug/ app/build/outputs/apk/debug/
+          gh release view build-latest >/dev/null 2>&1 || \
+            gh release create build-latest \
+              --title "Свежие APK" \
+              --notes "Автоматическая сборка из main: ОртоСлайсер (3D-слайсер) и ТВ-лаунчер." \
+              --prerelease
+          gh release upload build-latest \
+            slicer/build/outputs/apk/debug/slicer-debug.apk \
+            app/build/outputs/apk/debug/app-debug.apk \
+            --clobber

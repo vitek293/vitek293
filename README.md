@@ -167,8 +167,23 @@ Sony, Philips, TCL, Hisense и др.).
 ./gradlew :slicer:assembleDebug  # APK слайсера
 ```
 
-> Если папки `.github/workflows` ещё нет, положите в неё `ci/github-actions-build.yml` —
-> GitHub выполняет только файлы из `.github/workflows/`.
+Скачать готовый APK на телефон (без распаковки zip-архива) можно из Releases:
+
+**https://github.com/vitek293/vitek293/releases/tag/build-latest** → `slicer-debug.apk`
+
+### Если Release ещё нет
+
+GitHub выполняет только файлы из `.github/workflows/`, поэтому сборку нужно один раз включить.
+Проще всего — один раз запустить:
+
+```bash
+./scripts/enable-ci.sh
+git add .github/workflows/build.yml && git commit -m "ci: build APK" && git push
+```
+
+Либо в веб-интерфейсе: **Actions → Build APK → Run workflow**. Сборка займёт пару минут, после
+неё ссылка `releases/tag/build-latest` появится сама. Для самого первого запуска подойдёт
+`ci/github-actions-build.one-time.yml` — он публикует APK из любой ветки.
 
 ## Как устроено
 
