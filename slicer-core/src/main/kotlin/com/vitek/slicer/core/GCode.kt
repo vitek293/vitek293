@@ -17,8 +17,8 @@ class BedInfo(
     val printableMaxZ: Float,
 )
 
-/** Slicer settings. Plain class so it can be persisted and copied cheaply. */
-class PrintSettings(
+/** Slicer settings. Plain data class so a preset can be derived from another with copy(). */
+data class PrintSettings(
     val layerHeight: Float = 0.2f,
     val firstLayerHeight: Float = 0.25f,
     val nozzle: Float = 0.4f,
@@ -42,8 +42,32 @@ class PrintSettings(
     /** Skirt loops around the print; 0 = none. */
     val skirtLoops: Int = 2,
     val skirtGap: Float = 3f,
+    /** Sparse infill pattern; matches the OrcaSlicer profile key of the same meaning. */
+    val infillPattern: InfillPattern = InfillPattern.RECTILINEAR,
+    /** Speeds per printed role, mm/s. Default to [printSpeed] so old presets behave as before. */
+    val outerWallSpeed: Float = printSpeed,
+    val innerWallSpeed: Float = printSpeed,
+    val infillSpeed: Float = printSpeed,
+    val supportSpeed: Float = printSpeed,
+    /** Extrusion multiplier from the filament profile (OrcaSlicer: filament_flow_ratio). */
+    val flowRatio: Float = 1f,
+    /** Upper bound on the extrusion rate, mm³/s; 0 disables the check. */
+    val maxVolumetricSpeed: Float = 0f,
+    /** Fan duty cycle, %. 100 = M106 S255. */
+    val fanPercent: Int = 100,
+    /** Nozzle and bed temperature for the first layer only. */
+    val nozzleTempFirstLayer: Int = nozzleTemp,
+    val bedTempFirstLayer: Int = bedHeat,
 ) {
     val filamentArea: Float get() = (Math.PI.toFloat() * filamentDiameter * filamentDiameter) / 4f
+
+    /** Feed rate (mm/min) that respects [maxVolumetricSpeed] for a given bead cross-section. */
+    fun cappedFeedMmPerMin(feedMmPerMin: Int, beadArea: Float): Int {
+        if (maxVolumetricSpeed <= 0f || beadArea <= 1e-6f) return feedMmPerMin
+        val cap = maxVolumetricSpeed * 60f / beadArea
+        val f = feedMmPerMin.toFloat()
+        return if (f > cap) Math.max(60, cap.toInt()) else feedMmPerMin
+    }
 }
 
 /**
@@ -111,6 +135,9 @@ class GCodeWriter(
         write("G90 ; absolute coordinates")
         write("M82 ; absolute extrusion")
         write("M107 ; fan off")
+        if (s.infillPattern != InfillPattern.RECTILINEAR) write("; infill pattern: ${s.infillPattern.id}")
+        if (s.flowRatio != 1f) write("; flow: ${fmt(s.flowRatio, 3)}")
+        if (s.maxVolumetricSpeed > 0f) write("; volumetric limit: ${fmt(s.maxVolumetricSpeed, 1)} mm3/s")
         if (s.retraction > 0f) write("M207 S${fmt(s.retraction, 2)} F2100 Z${fmt(s.retractionZHop, 2)}")
         write("M140 S${s.bedHeat} ; bed to target")
         write("M104 S${s.nozzleTemp} ; nozzle to target")
@@ -153,9 +180,24 @@ class GCodeWriter(
         if (index == 0) {
             feed = (settings.firstLayerSpeed * 60).roundToInt()
             flow = settings.firstLayerFlow
+            if (settings.bedTempFirstLayer != settings.bedHeat) {
+                write("M140 S${settings.bedTempFirstLayer} ; first layer bed")
+            }
+            if (settings.nozzleTempFirstLayer != settings.nozzleTemp) {
+                write("M104 S${settings.nozzleTempFirstLayer} ; first layer nozzle")
+            }
         } else {
             feed = (settings.printSpeed * 60).roundToInt()
             flow = 1f
+            if (index == 1) {
+                // Back to the steady-state temperatures once the first layer is down.
+                if (settings.bedTempFirstLayer != settings.bedHeat) {
+                    write("M140 S${settings.bedHeat} ; bed to target")
+                }
+                if (settings.nozzleTempFirstLayer != settings.nozzleTemp) {
+                    write("M104 S${settings.nozzleTemp}")
+                }
+            }
         }
         if (!retracted && settings.retraction > 0f) {
             ce -= settings.retraction
@@ -221,14 +263,15 @@ class GCodeWriter(
         if (len < 1e-4f) return
         unretract()
         val thickness = if (layers <= 1) settings.firstLayerHeight else settings.layerHeight
-        val area = thickness * settings.lineWidth * flow
+        val area = thickness * settings.lineWidth * flow * settings.flowRatio
         val extra = if (primePending) 1.12f else 1f
         primePending = false
         val de = len * area * extra / settings.filamentArea
         ce += de
         filamentUsed += de
         printedPath += len
-        write("G1 X${fmt(x, 2)} Y${fmt(y, 2)} E${fmt(ce, 4)} F$feed")
+        val f = settings.cappedFeedMmPerMin(feed, thickness * settings.lineWidth * flow)
+        write("G1 X${fmt(x, 2)} Y${fmt(y, 2)} E${fmt(ce, 4)} F$f")
         extrusionListener?.invoke(cx, cy, x, y)
         cx = x
         cy = y
@@ -237,7 +280,18 @@ class GCodeWriter(
     fun setFan(on: Boolean) {
         if (on == fanOn) return
         fanOn = on
-        write(if (on) "M106 S255 ; fan on" else "M107 ; fan off")
+        val percent = settings.fanPercent.coerceIn(0, 100)
+        val duty = (255 * percent) / 100  // integer division, as in Orca: 70% -> 178
+        write(if (on) "M106 S$duty ; fan on" else "M107 ; fan off")
+    }
+
+    /**
+     * Switches the feed rate for the next extrusions, mm/s. Called at role boundaries (walls,
+     * infill, supports) so a profile can print walls slower than infill, like OrcaSlicer does.
+     */
+    fun setRoleSpeed(mmPerSecond: Float) {
+        if (mmPerSecond <= 0f) return
+        feed = (mmPerSecond * 60f).roundToInt()
     }
 
     fun finish() {

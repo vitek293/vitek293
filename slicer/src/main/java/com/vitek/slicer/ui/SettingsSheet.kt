@@ -44,12 +44,19 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.vitek.slicer.core.InfillPattern
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
     val settings = viewModel.settings
+    // Reading the version subscribes the sheet to setting changes made elsewhere (imports).
+    val version = viewModel.settingsVersion
+    val profilePicker = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris -> if (uris.isNotEmpty()) viewModel.importProfiles(uris) }
+
     fun edit(block: ModelStore.Settings.() -> Unit) {
         viewModel.updateSettings(block)
     }
@@ -74,7 +81,11 @@ fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
                 fontSize = 12.sp,
                 color = TextDim,
             )
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(18.dp))
+
+            OrcaProfileCard(viewModel, onPick = { profilePicker.launch(arrayOf("application/json", "application/zip", "*/*")) })
+
+            Spacer(Modifier.height(22.dp))
 
             SectionTitle("Принтер")
             FlowRow(
@@ -181,6 +192,18 @@ fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
                 ),
             )
 
+            Spacer(Modifier.height(6.dp))
+            Text("Узор заполнения", fontSize = 13.sp, color = TextMain)
+            Spacer(Modifier.height(6.dp))
+            val currentPattern = remember(version) { viewModel.settings.printSettings().infillPattern }
+            FlowRow(
+                items = InfillPattern.entries.map { it.title to it.id },
+                selected = currentPattern.id,
+                onSelect = { id -> edit { customPatternId = id } },
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(currentPattern.detail, fontSize = 11.sp, color = TextDim)
+
             Text(
                 "Стенки: ${settings.walls.takeIf { it > 0 } ?: q.walls}",
                 fontSize = 13.sp,
@@ -222,6 +245,85 @@ fun SettingsSheet(viewModel: SlicerViewModel, onDismiss: () -> Unit) {
                 Text("Готово", fontWeight = FontWeight.SemiBold)
             }
             Spacer(Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+private fun OrcaProfileCard(viewModel: SlicerViewModel, onPick: () -> Unit) {
+    val version = viewModel.settingsVersion
+    val active = androidx.compose.runtime.remember(version) { viewModel.settings.importedProfile }
+    val stored = androidx.compose.runtime.remember(version) { viewModel.settings.storedImportedProfile() }
+    Surface(shape = RoundedCornerShape(14.dp), color = CardHigh) {
+        Column(Modifier.padding(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    if (active != null) "Профиль Orca активен" else "Профиль OrcaSlicer / Bambu",
+                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextMain,
+                )
+                Spacer(Modifier.weight(1f))
+                if (active != null) {
+                    Surface(shape = RoundedCornerShape(8.dp), color = OrangeDim) {
+                        Text(
+                            "активен",
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                            fontSize = 10.sp,
+                            color = TextMain,
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(6.dp))
+            Text(
+                active?.name ?: "Импортируйте пресеты процесса, принтера и филамента или проект .3mf — " +
+                    "слой, стенки, заполнение, скорости и температуры подставятся из Orca.",
+                fontSize = 11.sp,
+                color = TextDim,
+            )
+            if (active != null) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    remember(active) { ImportedProfileStore.describe(active) },
+                    fontSize = 11.sp,
+                    color = TextDim,
+                )
+                val detail = remember(active) { active.notes.firstOrNull() }
+                if (detail != null) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(detail, fontSize = 10.sp, color = OrangeLight, maxLines = 3)
+                }
+                if (active.bedX != null && active.bedY != null) {
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        "стол ${active.bedX.toInt()}×${active.bedY.toInt()}" +
+                            (active.bedZ?.let { "×${it.toInt()}" } ?: "") + " мм" +
+                            (active.printerModel?.let { " · $it" } ?: ""),
+                        fontSize = 10.sp,
+                        color = TextDim,
+                    )
+                }
+            } else if (stored != null) {
+                Spacer(Modifier.height(6.dp))
+                Column {
+                    Text("Профиль «${stored.name}» сохранён, но выключен.", fontSize = 10.sp, color = TextDim)
+                    Text("Включить: импортируйте его снова.", fontSize = 10.sp, color = TextDim)
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                androidx.compose.material3.OutlinedButton(
+                    onClick = onPick,
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.weight(1f),
+                ) { Text("Импорт профиля", fontSize = 12.sp) }
+                if (active != null) {
+                    androidx.compose.material3.TextButton(onClick = {
+                        viewModel.clearImportedProfile()
+                    }) {
+                        Text("Отключить", fontSize = 12.sp, color = TextDim)
+                    }
+                }
+            }
         }
     }
 }

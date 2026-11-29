@@ -146,6 +146,91 @@ class SlicerCoreTest {
         assertEquals(4, ThreeMfReader.parse(xml, "t.3mf").triangleCount)
     }
 
+    @Test
+    fun `infill patterns stay inside the clip box`() {
+        val sq = Vec2Array(floatArrayOf(-10f, -10f, 10f, -10f, 10f, 10f, -10f, 10f))
+        val clip = floatArrayOf(-10f, 10f, -10f, 10f)
+        for (pattern in InfillPattern.entries) {
+            val f = Polygons.patternInfill(listOf(sq), pattern, 0, 2f, clip)
+            assertTrue(f.size > 0, "$pattern produced no infill")
+            var i = 0
+            while (i + 3 < f.size) {
+                assertTrue(f.data[i] >= -10.01f && f.data[i] <= 10.01f, "$pattern x out of box")
+                assertTrue(f.data[i + 1] >= -10.01f && f.data[i + 1] <= 10.01f, "$pattern y out of box")
+                i += 4
+            }
+        }
+    }
+
+    @Test
+    fun `orca preset inheritance and mapping`() {
+        val child = """
+            {"type":"process","name":"My 0.20","inherits":"base",
+             "layer_height":["0.2"],"wall_loops":["3"],
+             "sparse_infill_pattern":["honeycomb"],"sparse_infill_density":["20%"],
+             "brim_type":["no_brim"],"brim_width":["5"],
+             "nozzle_temperature":["215"],"nozzle_temperature_initial_layer":["225"]}
+        """.trimIndent()
+        val base = """
+            {"type":"process","name":"base","initial_layer_print_height":["0.3"],"line_width":["0.45"]}
+        """.trimIndent()
+        val profile = OrcaProfileReader.parsePresets(listOf("a.json" to child, "b.json" to base), "a")
+        assertEquals("0.3", profile.value("initial_layer_print_height"))
+        assertEquals("0.2", profile.value("layer_height"))
+        val mapping = OrcaProfileMapper.map(profile)
+        val ps = mapping.print!!
+        assertEquals(0.2f, ps.layerHeight)
+        assertEquals(3, ps.wallCount)
+        assertEquals(InfillPattern.HONEYCOMB, ps.infillPattern)
+        assertEquals(0.2f, ps.infillPercent)
+        assertEquals(0f, ps.brimWidth, "no_brim must cancel the width")
+        assertEquals(225, ps.nozzleTempFirstLayer)
+    }
+
+    @Test
+    fun `orca project config resolves bed and filament`() {
+        val text = """
+            {"print_settings_id":["P"],"printable_area":["0x0","250x0","250x210","0x210"],
+             "printable_height":["220"],"nozzle_diameter":["0.4"],
+             "filament_flow_ratio":["0.95"],"filament_max_volumetric_speed":["8"]}
+        """.trimIndent()
+        val project = OrcaProfileReader.parseProjectConfig(text, "p.3mf")
+        val mapping = OrcaProfileMapper.map(project)
+        assertEquals(250f, mapping.printer!!.bedX)
+        assertEquals(210f, mapping.printer!!.bedY)
+        assertEquals(220f, mapping.printer!!.bedZ)
+        assertEquals(0.95f, mapping.print!!.flowRatio)
+        assertEquals(8f, mapping.print!!.maxVolumetricSpeed)
+    }
+
+    @Test
+    fun `gcode honours imported temperatures and speeds`() {
+        val bed = BedInfo("Test", 0f, 0f, 220f, 220f, 250f)
+        val settings = PrintSettings(
+            layerHeight = 0.25f, nozzleTemp = 210, bedHeat = 60,
+            nozzleTempFirstLayer = 220, bedTempFirstLayer = 65,
+            infillPattern = InfillPattern.GRID, flowRatio = 0.95f, fanPercent = 70,
+            maxVolumetricSpeed = 5f, skirtLoops = 0,
+        )
+        val file = java.io.File.createTempFile("test", ".gcode")
+        SliceJob(cube(20f), settings, bed).run(file)
+        val text = file.readText()
+        assertTrue(text.contains("M104 S220 ; first layer nozzle"))
+        assertTrue(text.contains("M140 S65 ; first layer bed"))
+        assertTrue(text.contains("M104 S210"), "returns to steady temperature")
+        assertTrue(text.contains("M106 S178 ; fan on"), "fan duty from profile")
+        assertTrue(text.contains("infill pattern: grid"))
+        file.delete()
+    }
+
+    @Test
+    fun `volumetric limit caps the feed rate`() {
+        val s = PrintSettings(layerHeight = 0.2f, lineWidth = 0.5f, maxVolumetricSpeed = 8f)
+        // 8 mm3/s over a 0.1 mm2 bead = 80 mm/s.
+        assertEquals(4800, s.cappedFeedMmPerMin(6000, 0.2f * 0.5f))
+        assertEquals(2400, s.cappedFeedMmPerMin(2400, 0.2f * 0.5f))
+    }
+
     // ---------------------------------------------------------------- helpers
 
     private fun circleRing(r: Float, n: Int): Vec2Array {

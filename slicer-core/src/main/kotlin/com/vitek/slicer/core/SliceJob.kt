@@ -198,9 +198,14 @@ class SliceJob(
                 for (k in settings.wallCount downTo 1) {
                     val rings = shells[k]
                     if (rings.isNullOrEmpty()) continue
+                    // Outermost wall is the surface, so it gets its own (usually slower) speed.
+                    val speed = if (k == 1) settings.outerWallSpeed else settings.innerWallSpeed
+                    if (li > 0) writer.setRoleSpeed(speed)
                     printRings(writer, rings, flip)
                     flip = !flip
                 }
+                // Restore the general speed for anything printed after the walls.
+                if (li > 0) writer.setRoleSpeed(settings.printSpeed)
 
                 // ---- infill: sample lines over the interior after the walls
                 if (settings.infillPercent > 0f) {
@@ -217,10 +222,10 @@ class SliceJob(
                             )
                             printSegments(writer, segs.toArray())
                         } else {
-                            val angle = infillAngleStep * (li % 2)
                             val spacing = lw / settings.infillPercent.coerceIn(0.03f, 1f)
-                            val segs = Polygons.infillLines(interior, angle, spacing, clipBox)
-
+                            val segs = Polygons.patternInfill(
+                                interior, settings.infillPattern, li, spacing, clipBox,
+                            )
                             printSegments(writer, segs.toArray())
                         }
                     }
@@ -233,7 +238,9 @@ class SliceJob(
                 val segs = planner.supportSegments(li, 1f, li % 2 == 1)
                 if (segs.isNotEmpty()) {
                     toolColor = COL_SUPPORT
+                    writer.setRoleSpeed(settings.supportSpeed)
                     printSegments(writer, segs)
+                    writer.setRoleSpeed(settings.printSpeed)
                     toolColor = COL_SHELL
                 }
             }

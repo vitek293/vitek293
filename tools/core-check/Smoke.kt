@@ -52,6 +52,11 @@ fun Layer.contains(x: Float, y: Float): Boolean {
     return inside
 }
 
+/** Axis-aligned rectangle as a ring, for infill tests. */
+fun rect(x0: Float, y0: Float, x1: Float, y1: Float): Vec2Array = Vec2Array.fromPoints(
+    listOf(Vec2(x0, y0), Vec2(x1, y0), Vec2(x1, y1), Vec2(x0, y1))
+)
+
 fun main() {
     println("== Mesh welding / orientation ==")
     run {
@@ -205,6 +210,137 @@ fun main() {
         val area = kotlin.math.abs(mid.contours[0].signedArea())
         val expected = Math.PI.toFloat() * 25f * 25f
         check("sphere mid area within 2%", kotlin.math.abs(area - expected) / expected < 0.02f, "area=$area expected=$expected")
+    }
+
+    println("== Infill patterns ==")
+    run {
+        val rings = listOf(rect(-20f, -20f, 20f, 20f))
+        val clip = floatArrayOf(-20f, 20f, -20f, 20f)
+        for (p in InfillPattern.entries) {
+            val f = Polygons.patternInfill(rings, p, 0, 2.5f, clip)
+            val n = f.size / 4
+            check("${p.id}: segments generated", n > 5, "segments=$n")
+            // Every segment must stay inside the clip rectangle (families are offset from it).
+            var inside = true
+            var i = 0
+            while (i + 3 < f.size) {
+                if (f.data[i] < -20.01f || f.data[i] > 20.01f || f.data[i + 1] < -20.01f ||
+                    f.data[i + 1] > 20.01f || f.data[i + 2] < -20.01f || f.data[i + 3] > 20.01f
+                ) inside = false
+                i += 4
+            }
+            check("${p.id}: inside clip box", inside)
+        }
+        // Same material budget: 15% means the same total line length for every pattern.
+        fun totalLength(p: InfillPattern): Float {
+            val f = Polygons.patternInfill(rings, p, 0, 2.5f, clip)
+            var sum = 0f
+            var i = 0
+            while (i + 3 < f.size) {
+                val dx = f.data[i + 2] - f.data[i]
+                val dy = f.data[i + 3] - f.data[i + 1]
+                sum += kotlin.math.sqrt(dx * dx + dy * dy)
+                i += 4
+            }
+            return sum
+        }
+        val lenRect = totalLength(InfillPattern.RECTILINEAR)
+        val lenGrid = totalLength(InfillPattern.GRID)
+        val lenTri = totalLength(InfillPattern.TRIANGLES)
+        check("patterns share the material budget", kotlin.math.abs(lenRect - lenGrid) / lenRect < 0.12f &&
+            kotlin.math.abs(lenRect - lenTri) / lenRect < 0.25f, "rect=$lenRect grid=$lenGrid tri=$lenTri")
+        val phaseA = Polygons.patternInfill(rings, InfillPattern.CUBIC, 0, 2.5f, clip)
+        val phaseB = Polygons.patternInfill(rings, InfillPattern.CUBIC, 1, 2.5f, clip)
+        check("cubic alternates phase between layers", phaseA.size == phaseB.size && phaseA.data[0] != phaseB.data[0])
+        val m = InfillPattern.fromOrca("gyroid")
+        check("gyroid maps to a line pattern with a note", m.first == InfillPattern.CUBIC && m.second != null)
+        check("unknown pattern keeps note", InfillPattern.fromOrca("zigzaggy").first == null)
+    }
+
+    println("== Orca profile import ==")
+    run {
+        val base = """
+        {
+          "type": "process", "name": "0.20mm Standard @BBL X1C",
+          "inherits": "fdm_process_single_0.20",
+          "layer_height": ["0.2"], "wall_loops": ["3", "40"],
+          "sparse_infill_density": ["15%"], "sparse_infill_pattern": ["gyroid"],
+          "enable_support": ["0"], "brim_type": ["auto_brim"], "brim_width": ["5"],
+          "outer_wall_speed": ["200"], "inner_wall_speed": ["300"], "sparse_infill_speed": ["400"],
+          "hot_plate_temp": ["60"], "hot_plate_temp_initial_layer": ["65"],
+          "nozzle_temperature": ["220"], "nozzle_temperature_initial_layer": ["230"],
+          "fan_max_speed": ["80"], "close_fan_the_first_x_layers": ["2"],
+          "skirt_loops": ["0"], "skirt_distance": ["4"], "travel_speed": ["700"],
+          "unknown_orca_key": ["1"]
+        }
+        """.trimIndent()
+        val common = """
+        {
+          "type": "process", "name": "fdm_process_single_0.20",
+          "layer_height": ["0.3"], "wall_loops": ["2"], "initial_layer_print_height": ["0.25"],
+          "line_width": ["0.42"], "sparse_infill_density": ["10%"]
+        }
+        """.trimIndent()
+        val p = OrcaProfileReader.parsePresets(
+            listOf("user.json" to base, "common.json" to common), "user"
+        )
+        check("inherits chain applied (base value visible)", p.double("initial_layer_print_height") == 0.25f,
+            "got ${p.value("initial_layer_print_height")}")
+        check("child overrides base (layer_height 0.2)", p.double("layer_height") == 0.2f,
+            "got ${p.value("layer_height")}")
+        check("per-extruder array kept", p.perExtruder("wall_loops", 1) == "40", "got ${p.perExtruder("wall_loops", 1)}")
+        check("missing base reported", p.notes.none { it.contains("fdm_process_single_0.20") })
+        check("sources listed", p.sources.contains("0.20mm Standard @BBL X1C"))
+
+        val m = OrcaProfileMapper.map(p)
+        val ps = m.print!!
+        check("layer height mapped", ps.layerHeight == 0.2f, "got ${ps.layerHeight}")
+        check("walls mapped", ps.wallCount == 3, "got ${ps.wallCount}")
+        check("infill density 15% mapped", kotlin.math.abs(ps.infillPercent - 0.15f) < 1e-4f, "got ${ps.infillPercent}")
+        check("gyroid replaced with note", ps.infillPattern == InfillPattern.CUBIC && m.notes.any { it.contains("gyroid") })
+        check("auto brim keeps width", ps.brimWidth == 5f, "got ${ps.brimWidth}")
+        check("first layer bed temp", ps.bedTempFirstLayer == 65 && ps.bedHeat == 60,
+            "first=${ps.bedTempFirstLayer} bed=${ps.bedHeat}")
+        check("first layer nozzle temp", ps.nozzleTempFirstLayer == 230 && ps.nozzleTemp == 220)
+        check("role speeds mapped", ps.outerWallSpeed == 200f && ps.innerWallSpeed == 300f && ps.infillSpeed == 400f)
+        check("fan percent mapped", ps.fanPercent == 80, "got ${ps.fanPercent}")
+        check("fan off for 2 layers", ps.fanFromLayer == 2, "got ${ps.fanFromLayer}")
+        check("skirt disabled", ps.skirtLoops == 0 && ps.skirtGap == 4f)
+        check("ignored keys reported", m.notes.any { it.contains("unknown_orca_key") } && m.appliedKeys.contains("layer_height"))
+
+        val noBrim = OrcaProfileReader.parsePresets(listOf("p.json" to """
+            {"type":"process","name":"p","brim_type":["no_brim"],"brim_width":["5"]}
+        """.trimIndent()), "p")
+        check("no_brim wins over width", OrcaProfileMapper.map(noBrim).print!!.brimWidth == 0f)
+
+        val project = OrcaProfileReader.parseProjectConfig("""
+            {"print_settings_id":["My 0.16"],"layer_height":["0.16"],
+             "printable_area":["0x0","256x0","256x256","0x256"],"printable_height":["256"],
+             "nozzle_diameter":["0.4"],"filament_type":["PLA"],"filament_flow_ratio":["0.98"],
+             "filament_max_volumetric_speed":["12","21"]}
+        """.trimIndent(), "project")
+        check("project name from print_settings_id", project.name == "My 0.16", "got ${project.name}")
+        val pm = OrcaProfileMapper.map(project)
+        check("project bed parsed", pm.printer!!.bedX == 256f && pm.printer!!.bedY == 256f && pm.printer!!.bedZ == 256f,
+            "got ${pm.printer!!.bedX}x${pm.printer!!.bedY}x${pm.printer!!.bedZ}")
+        check("project nozzle parsed", pm.printer!!.nozzle == 0.4f)
+        check("flow ratio mapped", pm.print!!.flowRatio == 0.98f, "got ${pm.print!!.flowRatio}")
+        check("volumetric limit per extruder", project.perExtruder("filament_max_volumetric_speed", 1) == "21")
+        check("filament type mapped", pm.filament!!.type == "PLA")
+
+        val area = OrcaProfileMapper.parsePrintableArea("0x0, 350x0, 350x350, 0x350")
+        check("polygon bed area", area != null && area.first == 350f && area.second == 350f, "got $area")
+    }
+
+    println("== Volumetric speed and role speeds ==")
+    run {
+        val s = PrintSettings(layerHeight = 0.25f, lineWidth = 0.5f, maxVolumetricSpeed = 10f)
+        val bead = 0.25f * 0.5f
+        val capped = s.cappedFeedMmPerMin(6000, bead)
+        // 10 mm3/s / 0.125 mm2 = 80 mm/s = 4800 mm/min.
+        check("volumetric cap applied", capped == 4800, "got $capped")
+        check("no cap when speed is low", s.cappedFeedMmPerMin(2400, bead) == 2400)
+        check("cap disabled at 0", PrintSettings().cappedFeedMmPerMin(6000, bead) == 6000)
     }
 
     println()

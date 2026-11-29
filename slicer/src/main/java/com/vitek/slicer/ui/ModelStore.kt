@@ -120,6 +120,11 @@ object ModelStore {
         var walls: Int
             get() = prefs.getInt("walls", 0)
             set(v) = prefs.edit().putInt("walls", v).apply()
+
+        /** Sparse infill pattern chosen in the sheet; empty = the preset's default. */
+        var customPatternId: String
+            get() = prefs.getString("pattern", "") ?: ""
+            set(v) = prefs.edit().putString("pattern", v).apply()
         var customX: Float
             get() = prefs.getFloat("cx", 220f)
             set(v) = prefs.edit().putFloat("cx", v).apply()
@@ -141,7 +146,43 @@ object ModelStore {
             get() = prefs.getString("lastModel", null)
             set(v) = prefs.edit().putString("lastModel", v).apply()
 
+        // ---- OrcaSlicer / Bambu Studio profile
+
+        private val importedPrefs = ImportedProfilePrefs(prefs)
+
+        /** The imported Orca profile, or null when the built-in presets are used. */
+        var importedProfile: ImportedProfileStore.Snapshot?
+            get() = if (useImported) importedPrefs.load() else null
+            set(v) {
+                if (v == null) {
+                    useImported = false
+                    importedPrefs.clear()
+                } else {
+                    importedPrefs.save(v, v.name)
+                    useImported = true
+                }
+            }
+
+        /** Whether the imported profile is active (the built-in presets are then ignored). */
+        var useImported: Boolean
+            get() = prefs.getBoolean("useImported", false) && prefs.contains("ip_name")
+            set(v) = prefs.edit().putBoolean("useImported", v).apply()
+
+        /** The imported profile even when it is switched off, for display in the sheet. */
+        fun storedImportedProfile(): ImportedProfileStore.Snapshot? = importedPrefs.load()
+
         fun printer(): PrinterConfig {
+            val imported = importedProfile
+            if (imported != null && imported.bedX != null && imported.bedY != null) {
+                return PrinterConfig(
+                    preset = BedPreset.CUSTOM,
+                    bedX = imported.bedX,
+                    bedY = imported.bedY,
+                    bedZ = imported.bedZ ?: 250f,
+                    nozzleTemp = imported.nozzleTemp,
+                    bedTemp = imported.bedHeat,
+                )
+            }
             val preset = BedPreset.entries.firstOrNull { it.name == presetId } ?: BedPreset.ENDER3
             return if (preset == BedPreset.CUSTOM) {
                 PrinterConfig(preset, customX, customY, customZ, customNozzle, customBed)
@@ -151,26 +192,47 @@ object ModelStore {
         fun quality(): QualityPreset =
             QualityPreset.entries.firstOrNull { it.name == qualityId } ?: QualityPreset.NORMAL
 
-        fun printSettings(): com.vitek.slicer.core.PrintSettings = buildSettings(
-            printer = printer(),
-            quality = quality(),
-            supports = supports,
-            brimWidth = brim,
-            skirtLoops = 2,
-            layerOverride = layerHeight.takeIf { it > 0f },
-            infillOverride = infill.takeIf { it > 0f },
-            wallsOverride = walls.takeIf { it > 0 },
-        )
+        fun printSettings(): com.vitek.slicer.core.PrintSettings {
+            val base = buildSettings(
+                printer = printer(),
+                quality = quality(),
+                supports = supports,
+                brimWidth = brim,
+                skirtLoops = 2,
+                layerOverride = layerHeight.takeIf { it > 0f },
+                infillOverride = infill.takeIf { it > 0f },
+                wallsOverride = walls.takeIf { it > 0 },
+            )
+            val imported = importedProfile
+            // The imported profile wins over the built-in presets, but explicit values set by hand
+            // in the sheet stay on top of it.
+            var result = imported?.toPrintSettings(base) ?: base
+            layerHeight.takeIf { it > 0f }?.let { result = result.copy(layerHeight = it) }
+            infill.takeIf { it > 0f }?.let { result = result.copy(infillPercent = it) }
+            walls.takeIf { it > 0 }?.let { result = result.copy(wallCount = it) }
+            // An explicitly chosen pattern beats both the preset and the imported profile.
+            com.vitek.slicer.core.InfillPattern.byId(customPatternId)?.let {
+                result = result.copy(infillPattern = it)
+            }
+            return result
+        }
 
         /** Short human-readable summary of what will be generated. */
         fun summary(): String {
+            val imported = importedProfile
             val p = printer()
             val q = quality()
-            val lh = layerHeight.takeIf { it > 0f } ?: q.layerHeight
-            val inf = ((infill.takeIf { it > 0f } ?: q.infill) * 100).toInt()
-            val w = walls.takeIf { it > 0 } ?: q.walls
-            return "${p.bedX.toInt()}×${p.bedY.toInt()} мм · слой ${"%.2f".format(lh)} мм · стенки $w · заполнение $inf%" +
-                (if (supports) " · с опорами" else "") + (if (brim > 0f) " · кайма" else "")
+            val ps = printSettings()
+            val lh = ps.layerHeight
+            val inf = (ps.infillPercent * 100).toInt()
+            val w = ps.wallCount
+            val pattern = if (ps.infillPattern != com.vitek.slicer.core.InfillPattern.RECTILINEAR) {
+                " (${ps.infillPattern.title.lowercase()})"
+            } else ""
+            val extra = if (imported != null) " · Orca: ${imported.name.take(28)}" else ""
+            return "${p.bedX.toInt()}×${p.bedY.toInt()} мм · слой ${"%.2f".format(lh)} мм · стенки $w · " +
+                "заполнение $inf%$pattern" +
+                (if (ps.supports) " · с опорами" else "") + (if (ps.brimWidth > 0f) " · кайма" else "") + extra
         }
     }
 }

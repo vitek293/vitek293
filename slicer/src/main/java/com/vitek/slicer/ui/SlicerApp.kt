@@ -102,6 +102,22 @@ fun SlicerApp(initialUri: Uri?, viewModel: SlicerViewModel = viewModel()) {
                 onSettings = { showSettings = true },
                 onClose = { viewModel.closeModel() },
             )
+            state.profileMessage?.let { msg ->
+                LaunchedEffect(msg) {
+                    kotlinx.coroutines.delay(6000)
+                    viewModel.clearProfileMessage()
+                }
+                Column(Modifier.padding(bottom = 8.dp)) {
+                    Surface(shape = RoundedCornerShape(12.dp), color = CardHigh) {
+                        Text(
+                            msg,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            fontSize = 11.sp,
+                            color = OrangeLight,
+                        )
+                    }
+                }
+            }
             if (wide) {
                 Row(Modifier.fillMaxSize().padding(bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     Column(Modifier.weight(1.1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -312,8 +328,13 @@ private fun SettingsCard(viewModel: SlicerViewModel, onDetails: () -> Unit) {
             }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Chip(printer.preset.title)
-                Chip(quality.title)
+                val imported = remember(version) { viewModel.settings.importedProfile }
+                if (imported != null) {
+                    Chip("Orca: ${imported.name.take(20)}")
+                } else {
+                    Chip(printer.preset.title)
+                    Chip(quality.title)
+                }
                 if (viewModel.settings.supports) Chip("опоры")
                 if (viewModel.settings.brim > 0f) Chip("кайма")
             }

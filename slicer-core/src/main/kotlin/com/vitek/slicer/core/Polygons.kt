@@ -125,6 +125,10 @@ object Polygons {
         angle: Float,
         spacing: Float,
         clipBox: FloatArray,
+        /** Shifts the line grid along its normal by this fraction of [spacing] (0..1). */
+        phase: Float = 0f,
+        /** Stop this many spacings before the far edge: keeps families from crossing at the border. */
+        trim: Float = 0f,
     ): FloatList {
         val out = FloatList(1024)
         if (rings.isEmpty() || spacing <= 0f) return out
@@ -184,11 +188,11 @@ object Polygons {
             }
         }
         val xs = ArrayList<Float>(16)
-        var line = floor(vMin / spacing).toInt()
-        val lastLine = ceil(vMax / spacing).toInt()
+        var line = floor(vMin / spacing - phase).toInt()
+        val lastLine = ceil(vMax / spacing - phase).toInt()
         var flip = false
         while (line <= lastLine) {
-            val vv = line * spacing
+            val vv = (line + phase) * spacing
             line++
             xs.clear()
             for (e in edges) {
@@ -209,6 +213,10 @@ object Polygons {
                 i += 2
                 a = max(a, uMin)
                 b = min(b, uMax)
+                if (trim > 0f) {
+                    val t = trim * spacing
+                    if (b - a > 2f * t) { a += t; b -= t } else { continue }
+                }
                 if (b - a > spacing * 0.25f) {
                     segments.add(a)
                     segments.add(b)
@@ -283,6 +291,37 @@ object Polygons {
                 out.add(p[0]); out.add(p[1]); out.add(p[2]); out.add(p[3])
                 cx = p[2]; cy = p[3]
             }
+        }
+        return out
+    }
+
+    /**
+     * Sparse infill for [pattern] on [layer]. The material budget is shared between the line
+     * families of the pattern, so 15% stays 15% whether one or three families are used.
+     *
+     * Families after the first are trimmed by a quarter of a spacing at both ends: at the
+     * borders they would otherwise run exactly along the first family and over-extrude.
+     */
+    fun patternInfill(
+        rings: List<Vec2Array>,
+        pattern: InfillPattern,
+        layer: Int,
+        spacing: Float,
+        clipBox: FloatArray,
+    ): FloatList {
+        val out = FloatList(1024)
+        val angles = pattern.angles(layer)
+        if (angles.isEmpty() || rings.isEmpty()) return out
+        val familySpacing = spacing * angles.size
+        val phase = pattern.phase(layer)
+        val rad = Math.PI.toFloat() / 180f
+        for ((k, deg) in angles.withIndex()) {
+            val f = infillLines(
+                rings, deg * rad, familySpacing, clipBox, phase,
+                trim = if (k == 0) 0f else 0.25f,
+            )
+            var i = 0
+            while (i < f.size) { out.add(f.data[i]); i++ }
         }
         return out
     }
