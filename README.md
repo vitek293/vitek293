@@ -173,17 +173,19 @@ Sony, Philips, TCL, Hisense и др.).
 
 ### Если Release ещё нет
 
-GitHub выполняет только файлы из `.github/workflows/`, поэтому сборку нужно один раз включить.
-Проще всего — один раз запустить:
+В `main` уже лежит рабочий workflow `.github/workflows/build.yml` — достаточно отправить туда
+коммит или нажать **Actions → Build APK → Run workflow**. Сборка занимает несколько минут, после
+неё ссылка `releases/tag/build-latest` появится сама.
+
+Если workflow нужно поставить заново (например, из этой ветки), проще всего:
 
 ```bash
 ./scripts/enable-ci.sh
 git add .github/workflows/build.yml && git commit -m "ci: build APK" && git push
 ```
 
-Либо в веб-интерфейсе: **Actions → Build APK → Run workflow**. Сборка займёт пару минут, после
-неё ссылка `releases/tag/build-latest` появится сама. Для самого первого запуска подойдёт
-`ci/github-actions-build.one-time.yml` — он публикует APK из любой ветки.
+`ci/github-actions-build.one-time.yml` — вариант, который можно приложить через веб-интерфейс
+GitHub для самого первого запуска: он публикует APK из любой ветки, без ожидания merge.
 
 ## Как устроено
 
