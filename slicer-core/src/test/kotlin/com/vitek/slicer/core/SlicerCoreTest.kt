@@ -71,7 +71,10 @@ class SlicerCoreTest {
         val r = Slicer(0.5f).slice(tube)
         val mid = r.layers[r.layers.size / 2]
         assertEquals(2, mid.contours.size)
-        assertFalse(polygonContains(mid.contours[0], 0f, 0f) && polygonContains(mid.contours[1], 0f, 0f))
+        // Even-odd rule: the centre is inside BOTH contours (outer wall and inner wall), so it is
+        // a hole. A point in the wall itself must be inside exactly one contour.
+        assertEquals(2, mid.contours.count { polygonContains(it, 0f, 0f) }, "centre must be a hole")
+        assertEquals(1, mid.contours.count { polygonContains(it, 8.5f, 0f) }, "wall point must be solid")
     }
 
     @Test
@@ -285,7 +288,8 @@ object StlWriter {
         val bb = java.nio.ByteBuffer.allocate(50).order(java.nio.ByteOrder.LITTLE_ENDIAN)
         for (t in 0 until mesh.triangleCount) {
             bb.clear()
-            for (k in 0 until 12) bb.putFloat(mesh.pos[t * 9 + k].let { if (k < 3) 0f else it })
+            bb.putFloat(0f); bb.putFloat(0f); bb.putFloat(0f)   // normal
+            for (k in 0 until 9) bb.putFloat(mesh.pos[t * 9 + k]) // three vertices
             bb.putShort(0)
             buf.write(bb.array())
         }
