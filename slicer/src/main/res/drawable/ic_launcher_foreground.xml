@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layered-cube mark: three offset plates remind of sliced layers. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#F28C28"
+        android:pathData="M30,66 L54,78 L78,66 L54,54 Z" />
+    <path
+        android:fillColor="#F7B455"
+        android:pathData="M30,54 L54,66 L78,54 L54,42 Z" />
+    <path
+        android:fillColor="#FFD199"
+        android:pathData="M30,42 L54,54 L78,42 L54,30 Z" />
+</vector>

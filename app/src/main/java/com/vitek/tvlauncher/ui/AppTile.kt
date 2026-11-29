@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.nativeKeyEvent
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
@@ -102,11 +103,11 @@ fun AppTile(
                 .onKeyEvent { event ->
                     when {
                         event.key == Key.DirectionCenter && event.type == KeyEventType.KeyDown -> {
-                            downTime = event.nativeEvent.eventTime
+                            downTime = event.nativeKeyEvent.eventTime
                             true
                         }
                         event.key == Key.DirectionCenter && event.type == KeyEventType.KeyUp -> {
-                            if (event.nativeEvent.eventTime - downTime > LONG_PRESS_MS) {
+                            if (event.nativeKeyEvent.eventTime - downTime > LONG_PRESS_MS) {
                                 onLongClick()
                             } else {
                                 onClick()
@@ -196,11 +197,11 @@ fun TopShelfTile(
             .onKeyEvent { event ->
                 when {
                     event.key == Key.DirectionCenter && event.type == KeyEventType.KeyDown -> {
-                        downTime = event.nativeEvent.eventTime
+                        downTime = event.nativeKeyEvent.eventTime
                         true
                     }
                     event.key == Key.DirectionCenter && event.type == KeyEventType.KeyUp -> {
-                        if (event.nativeEvent.eventTime - downTime > LONG_PRESS_MS) {
+                        if (event.nativeKeyEvent.eventTime - downTime > LONG_PRESS_MS) {
                             onLongClick()
                         } else {
                             onClick()
