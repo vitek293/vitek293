@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520">
+  <rect width="760" height="520" rx="28" fill="#0F1115"/>
+  <text x="36" y="64" font-family="sans-serif" font-size="26" font-weight="700" fill="#F2F3F5">ОртоСлайсер</text>
+  <text x="36" y="88" font-family="sans-serif" font-size="12" fill="#9AA1AC">benchy.stl · STL (binary) · 225 708 треугольников</text>
+  <rect x="596" y="40" width="128" height="44" rx="14" fill="#F28C28"/>
+  <text x="660" y="67" font-family="sans-serif" font-size="14" font-weight="600" fill="#0F1115" text-anchor="middle">Открыть</text>
+
+  <rect x="36" y="108" width="338" height="360" rx="20" fill="#171A21"/>
+  <g transform="translate(205,288)">
+    <ellipse rx="118" ry="118" fill="none" stroke="#F28C28" stroke-width="2"/>
+    <ellipse rx="96" ry="96" fill="none" stroke="#F7B455" stroke-width="1.2"/>
+    <ellipse rx="74" ry="74" fill="none" stroke="#F7B455" stroke-width="1.2"/>
+    <ellipse rx="52" ry="52" fill="none" stroke="#F7B455" stroke-width="1.2"/>
+    <path d="M-100 -14 H100 M-100 14 H100 M-100 42 H100 M-100 70 H100 M-100 -42 H100 M-100 -70 H100" stroke="#F28C28" stroke-width="1" opacity="0.85"/>
+  </g>
+  <rect x="52" y="428" width="230" height="28" rx="12" fill="#0F1115" opacity="0.8"/>
+  <text x="66" y="447" font-family="sans-serif" font-size="11" fill="#F2F3F5">220×220 мм · слой 0.20 мм · 2 стенки</text>
+
+  <rect x="394" y="108" width="332" height="112" rx="20" fill="#171A21"/>
+  <text x="414" y="140" font-family="sans-serif" font-size="14" font-weight="600" fill="#F2F3F5">Профиль печати</text>
+  <text x="688" y="140" font-family="sans-serif" font-size="12" fill="#F7B455" text-anchor="end">изменить</text>
+  <rect x="414" y="154" width="126" height="26" rx="10" fill="#1F232C"/><text x="477" y="171" font-family="sans-serif" font-size="11" fill="#F2F3F5" text-anchor="middle">Creality Ender-3</text>
+  <rect x="548" y="154" width="88" height="26" rx="10" fill="#1F232C"/><text x="592" y="171" font-family="sans-serif" font-size="11" fill="#F2F3F5" text-anchor="middle">Обычное</text>
+  <text x="414" y="204" font-family="sans-serif" font-size="11" fill="#9AA1AC">220×220 мм · слой 0.20 мм · стенки 2 · заполнение 15%</text>
+
+  <rect x="394" y="232" width="332" height="236" rx="20" fill="#171A21"/>
+  <rect x="414" y="252" width="292" height="52" rx="14" fill="#F28C28"/>
+  <text x="560" y="284" font-family="sans-serif" font-size="14" font-weight="600" fill="#0F1115" text-anchor="middle">Нарезать и сохранить G-code</text>
+  <text x="414" y="332" font-family="sans-serif" font-size="14" font-weight="600" fill="#F2F3F5">G-code готов</text>
+  <text x="414" y="354" font-family="sans-serif" font-size="11" fill="#9AA1AC">402 слоя · 9.4 м филамента · ~2 ч 21 мин печати</text>
+  <rect x="414" y="368" width="70" height="70" rx="10" fill="#0F1115"/><ellipse cx="449" cy="403" rx="26" ry="26" fill="none" stroke="#F28C28" stroke-width="1.4"/>
+  <rect x="492" y="368" width="70" height="70" rx="10" fill="#0F1115"/><path d="M500 430 L527 384 L554 430 Z" fill="none" stroke="#F7B455" stroke-width="1.4"/>
+  <rect x="570" y="368" width="70" height="70" rx="10" fill="#0F1115"/><rect x="586" y="384" width="38" height="38" rx="6" fill="none" stroke="#F28C28" stroke-width="1.4"/>
+  <rect x="414" y="452" width="141" height="38" rx="12" fill="#1F232C"/><text x="484" y="476" font-family="sans-serif" font-size="12" fill="#F2F3F5" text-anchor="middle">Отправить</text>
+  <rect x="565" y="452" width="141" height="38" rx="12" fill="none" stroke="#3A404B"/><text x="635" y="476" font-family="sans-serif" font-size="12" fill="#F2F3F5" text-anchor="middle">Открыть</text>
+</svg>
