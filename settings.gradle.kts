@@ -12,5 +12,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "tv-launcher"
+rootProject.name = "vitek293"
 include(":app")
+include(":slicer")
+include(":slicer-core")

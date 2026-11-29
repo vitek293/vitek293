@@ -1,20 +1,18 @@
 # Gradle
 .gradle/
 build/
+*/build/
 local.properties
 
-# Android Studio / IntelliJ
+# Android Studio
 .idea/
 *.iml
-captures/
-.externalNativeBuild/
-.cxx/
-
-# OS
 .DS_Store
-Thumbs.db
 
-# Signing material — never commit
+# Keystore
 *.jks
 *.keystore
-keystore.properties
+
+# Slicer outputs and previews (generated at runtime)
+tools/core-check/out/
+*.gcode
