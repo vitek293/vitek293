@@ -257,6 +257,28 @@ fun main() {
         check("unknown pattern keeps note", InfillPattern.fromOrca("zigzaggy").first == null)
     }
 
+    println("== Not-watertight input is reported ==")
+    run {
+        // A tube with open ends: vertical walls slice fine, but the contours never close.
+        val b = MeshBuilder()
+        val r = 8f
+        val n = 16
+        var k = 0
+        while (k < n) {
+            val a0 = 2.0 * Math.PI * k / n
+            val a1 = 2.0 * Math.PI * (k + 1) / n
+            val x0 = (r * Math.cos(a0)).toFloat(); val y0 = (r * Math.sin(a0)).toFloat()
+            val x1 = (r * Math.cos(a1)).toFloat(); val y1 = (r * Math.sin(a1)).toFloat()
+            b.addQuad(Vec3(x0, y0, 0f), Vec3(x1, y1, 0f), Vec3(x1, y1, 10f), Vec3(x0, y0, 10f))
+            k++
+        }
+        val file = java.io.File.createTempFile("open", ".gcode")
+        val out = SliceJob(b.build(), PrintSettings(layerHeight = 1f, supports = false, skirtLoops = 0), BedInfo("T", 0f, 0f, 220f, 220f, 250f)).run(file)
+        check("open contours counted", out.openContours > 0, "open=${out.openContours}")
+        check("open mesh warning added", out.warnings.any { it.contains("не замкнута") }, out.warnings.toString())
+        file.delete()
+    }
+
     println("== Orca profile import ==")
     run {
         val base = """

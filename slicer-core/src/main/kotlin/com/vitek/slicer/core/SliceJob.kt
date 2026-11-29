@@ -94,6 +94,12 @@ class SliceJob(
         val lh = settings.layerHeight
         val result = Slicer(lh).slice(moved)
         if (result.layers.isEmpty()) throw SliceException("Модель не пересекает слои — проверьте размеры и высоту слоя")
+        if (result.openSegments > 0) {
+            warnings.add(
+                "Модель не замкнута: ${result.openSegments} разрыв(а) контуров. " +
+                    "Стенки в этих местах могут не сомкнуться — проверьте модель в ремонте меша."
+            )
+        }
 
         var layerCount = result.layers.size
         if (maxLayers > 0 && layerCount > maxLayers) {
