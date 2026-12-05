@@ -1,0 +1,285 @@
+{
+  "assembled_size_mm": {
+    "X": 76.3,
+    "Y": 65.9,
+    "Z": 178.5
+  },
+  "fit_clearance_mm": 0.18,
+  "parts_count": 29,
+  "collisions": [],
+  "assembly_path_failures": [],
+  "parts": [
+    {
+      "code": "01_sandal_R",
+      "file": "parts/01_sandal_R_BROWN.stl",
+      "title_ru": "Сандалия правая",
+      "color": "BROWN",
+      "triangles": 9000,
+      "volume_cm3": 0.51,
+      "watertight": true
+    },
+    {
+      "code": "03_leg_R",
+      "file": "parts/03_leg_R_SKIN.stl",
+      "title_ru": "Нога правая",
+      "color": "SKIN",
+      "triangles": 30000,
+      "volume_cm3": 3.77,
+      "watertight": true
+    },
+    {
+      "code": "02_sandal_L",
+      "file": "parts/02_sandal_L_BROWN.stl",
+      "title_ru": "Сандалия левая",
+      "color": "BROWN",
+      "triangles": 9000,
+      "volume_cm3": 0.51,
+      "watertight": true
+    },
+    {
+      "code": "04_leg_L",
+      "file": "parts/04_leg_L_SKIN.stl",
+      "title_ru": "Нога левая",
+      "color": "SKIN",
+      "triangles": 30000,
+      "volume_cm3": 3.75,
+      "watertight": true
+    },
+    {
+      "code": "05_shorts",
+      "file": "parts/05_shorts_WHITE.stl",
+      "title_ru": "Шорты с меховыми манжетами",
+      "color": "WHITE",
+      "triangles": 149022,
+      "volume_cm3": 13.08,
+      "watertight": true
+    },
+    {
+      "code": "06_sash",
+      "file": "parts/06_sash_PURPLE.stl",
+      "title_ru": "Пояс с узлом и лентами",
+      "color": "PURPLE",
+      "triangles": 26736,
+      "volume_cm3": 1.47,
+      "watertight": true
+    },
+    {
+      "code": "07_torso",
+      "file": "parts/07_torso_SKIN.stl",
+      "title_ru": "Торс с шеей",
+      "color": "SKIN",
+      "triangles": 123310,
+      "volume_cm3": 13.27,
+      "watertight": true
+    },
+    {
+      "code": "08_chest_scar",
+      "file": "parts/08_chest_scar_RED.stl",
+      "title_ru": "Х-образный шрам на грудь",
+      "color": "RED",
+      "triangles": 9000,
+      "volume_cm3": 0.2,
+      "watertight": true
+    },
+    {
+      "code": "09_shirt_R",
+      "file": "parts/09_shirt_R_WHITE.stl",
+      "title_ru": "Рубашка: правая половина",
+      "color": "WHITE",
+      "triangles": 30000,
+      "volume_cm3": 3.53,
+      "watertight": true
+    },
+    {
+      "code": "10_shirt_L",
+      "file": "parts/10_shirt_L_WHITE.stl",
+      "title_ru": "Рубашка: левая половина",
+      "color": "WHITE",
+      "triangles": 123520,
+      "volume_cm3": 3.63,
+      "watertight": true
+    },
+    {
+      "code": "11_hat_cord_bow",
+      "file": "parts/11_hat_cord_bow_YELLOW.stl",
+      "title_ru": "Шнурок-бантик шляпы",
+      "color": "YELLOW",
+      "triangles": 9000,
+      "volume_cm3": 0.08,
+      "watertight": true
+    },
+    {
+      "code": "12_arm_R",
+      "file": "parts/12_arm_R_SKIN.stl",
+      "title_ru": "Рука правая (кулак вверх)",
+      "color": "SKIN",
+      "triangles": 9000,
+      "volume_cm3": 1.33,
+      "watertight": true
+    },
+    {
+      "code": "13_arm_L",
+      "file": "parts/13_arm_L_SKIN.stl",
+      "title_ru": "Рука левая (вперёд)",
+      "color": "SKIN",
+      "triangles": 9000,
+      "volume_cm3": 1.23,
+      "watertight": true
+    },
+    {
+      "code": "14_head",
+      "file": "parts/14_head_SKIN.stl",
+      "title_ru": "Голова с шрамом под глазом",
+      "color": "SKIN",
+      "triangles": 30000,
+      "volume_cm3": 8.77,
+      "watertight": true
+    },
+    {
+      "code": "15_mouth_liner",
+      "file": "parts/15_mouth_liner_BLACK.stl",
+      "title_ru": "Тёмная полость рта",
+      "color": "BLACK",
+      "triangles": 9000,
+      "volume_cm3": 0.15,
+      "watertight": true
+    },
+    {
+      "code": "16_tongue",
+      "file": "parts/16_tongue_PINK.stl",
+      "title_ru": "Язык",
+      "color": "PINK",
+      "triangles": 9000,
+      "volume_cm3": 0.16,
+      "watertight": true
+    },
+    {
+      "code": "17_teeth_upper",
+      "file": "parts/17_teeth_upper_WHITE.stl",
+      "title_ru": "Верхние зубы (дуга)",
+      "color": "WHITE",
+      "triangles": 9000,
+      "volume_cm3": 0.12,
+      "watertight": true
+    },
+    {
+      "code": "18_teeth_lower",
+      "file": "parts/18_teeth_lower_WHITE.stl",
+      "title_ru": "Нижние зубы (дуга)",
+      "color": "WHITE",
+      "triangles": 5996,
+      "volume_cm3": 0.04,
+      "watertight": true
+    },
+    {
+      "code": "19_eye_R",
+      "file": "parts/19_eye_R_BLACK.stl",
+      "title_ru": "Глаз-полумесяц правый",
+      "color": "BLACK",
+      "triangles": 4092,
+      "volume_cm3": 0.02,
+      "watertight": true
+    },
+    {
+      "code": "20_eye_L",
+      "file": "parts/20_eye_L_BLACK.stl",
+      "title_ru": "Глаз-полумесяц левый",
+      "color": "BLACK",
+      "triangles": 4122,
+      "volume_cm3": 0.02,
+      "watertight": true
+    },
+    {
+      "code": "21_brow_R",
+      "file": "parts/21_brow_R_WHITE.stl",
+      "title_ru": "Кудрявая бровь правая",
+      "color": "WHITE",
+      "triangles": 3668,
+      "volume_cm3": 0.02,
+      "watertight": true
+    },
+    {
+      "code": "22_brow_L",
+      "file": "parts/22_brow_L_WHITE.stl",
+      "title_ru": "Кудрявая бровь левая",
+      "color": "WHITE",
+      "triangles": 3658,
+      "volume_cm3": 0.02,
+      "watertight": true
+    },
+    {
+      "code": "23_hair",
+      "file": "parts/23_hair_WHITE.stl",
+      "title_ru": "Волосы-пламя с завитком",
+      "color": "WHITE",
+      "triangles": 49954,
+      "volume_cm3": 10.17,
+      "watertight": true
+    },
+    {
+      "code": "24_hagoromo",
+      "file": "parts/24_hagoromo_WHITE.stl",
+      "title_ru": "Облако-шарф со спиралями",
+      "color": "WHITE",
+      "triangles": 39700,
+      "volume_cm3": 3.42,
+      "watertight": true
+    },
+    {
+      "code": "25_straw_hat",
+      "file": "parts/25_straw_hat_YELLOW.stl",
+      "title_ru": "Соломенная шляпа",
+      "color": "YELLOW",
+      "triangles": 16400,
+      "volume_cm3": 2.88,
+      "watertight": true
+    },
+    {
+      "code": "26_hat_band",
+      "file": "parts/26_hat_band_RED.stl",
+      "title_ru": "Красная лента шляпы",
+      "color": "RED",
+      "triangles": 9000,
+      "volume_cm3": 0.27,
+      "watertight": true
+    },
+    {
+      "code": "27_base_clouds",
+      "file": "parts/27_base_clouds_GRAY.stl",
+      "title_ru": "Подставка из облаков",
+      "color": "GRAY",
+      "triangles": 50766,
+      "volume_cm3": 25.03,
+      "watertight": true
+    },
+    {
+      "code": "28_devil_fruit",
+      "file": "parts/28_devil_fruit_PURPLE.stl",
+      "title_ru": "Дьявольский фрукт Ники",
+      "color": "PURPLE",
+      "triangles": 9000,
+      "volume_cm3": 2.36,
+      "watertight": true
+    },
+    {
+      "code": "29_fruit_stem",
+      "file": "parts/29_fruit_stem_BROWN.stl",
+      "title_ru": "Стебель фрукта",
+      "color": "BROWN",
+      "triangles": 4106,
+      "volume_cm3": 0.07,
+      "watertight": true
+    }
+  ],
+  "plates": [
+    "plates/PLATE_BLACK_1.stl",
+    "plates/PLATE_BROWN_1.stl",
+    "plates/PLATE_GRAY_1.stl",
+    "plates/PLATE_PINK_1.stl",
+    "plates/PLATE_PURPLE_1.stl",
+    "plates/PLATE_RED_1.stl",
+    "plates/PLATE_SKIN_1.stl",
+    "plates/PLATE_WHITE_1.stl",
+    "plates/PLATE_YELLOW_1.stl"
+  ]
+}
