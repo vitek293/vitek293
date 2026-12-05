@@ -1,0 +1,23 @@
+{
+  "job_id": "0000_selftest",
+  "finished_utc": "2026-12-05T12:54:20+00:00",
+  "status": "ok",
+  "exit_code": 0,
+  "error": "",
+  "duration_sec": 0.5,
+  "host": {
+    "os": "Linux 6.1.158+",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+    "logical_cores": 2,
+    "ram_gb": 3.8,
+    "blender": ""
+  },
+  "output_parts": [
+    "part_000.bin"
+  ],
+  "output_sha256": "c2f83e7798baad98674bacfad96144fd8538cde524faffb1c46e6e5c69da243b",
+  "output_zip_mb": 0.0,
+  "log_tail": [
+    "hello from worker, args: ['ping']"
+  ]
+}
