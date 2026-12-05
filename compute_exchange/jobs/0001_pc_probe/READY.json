@@ -1,0 +1,16 @@
+{
+  "job_id": "0001_pc_probe",
+  "created_utc": "2026-12-05T12:55:22+00:00",
+  "kind": "blender_python",
+  "entry": "work/probe.py",
+  "blend": null,
+  "args": [],
+  "timeout_sec": 7200,
+  "input_parts": [
+    "part_000.bin"
+  ],
+  "input_sha256": "d7703779d7259b724523c6b5b34eabd7279ebc9a97d523fa5d7e9cfe4a73ac51",
+  "payload_files": 1,
+  "payload_zip_mb": 0.0,
+  "notes_ru": "Проба мощностей ПК: CPU, ОЗУ, видеокарта Cycles (960x540, 64 samples)"
+}
