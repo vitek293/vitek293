@@ -1,0 +1,1785 @@
+{
+  "model": "Monkey D. Luffy — Gear 5 (Sun God Nika) — P.O.P-style dynamic NO-AMS kit v2",
+  "units": "mm",
+  "nozzle_mm": 0.4,
+  "fit_gap_radial_mm": 0.18,
+  "assembled_bbox_mm": [
+    97.9,
+    68.98,
+    251.25
+  ],
+  "part_count": 47,
+  "plate_count": 14,
+  "total_triangles": 453562,
+  "total_volume_cm3": 139.93,
+  "total_mass_pla_g": 173.5,
+  "all_watertight": true,
+  "all_single_component": true,
+  "all_stl_welded_watertight": true,
+  "all_fit_220x220x250": true,
+  "collision_count": 0,
+  "collisions": [],
+  "insertion_checks": [
+    {
+      "joint": "Голова на шейный D-штифт",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Рука R в плечо сквозь рукав",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Рука L в плечо сквозь рукав",
+      "ok": true,
+      "blocked_mm3": 0.0024
+    },
+    {
+      "joint": "Бедро R в таз через штанину",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Бедро L в таз через штанину",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Верх торса на таз",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Рука R сквозь рукав рубашки",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Рука L сквозь рукав рубашки",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Бедро R сквозь штанину шорт",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Бедро L сквозь штанину шорт",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Узел пояса на левое бедро",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Верхняя лента в узел",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Нижняя лента в узел",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Перед пояса на спинку вдоль -Y",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Верхняя петля хагоромо",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Облачный вихрь в пьедестал",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Нижняя дуга хагоромо на кронштейны рубашки",
+      "ok": true,
+      "blocked_mm3": 0.006
+    },
+    {
+      "joint": "Шляпа на штифт спинки рубашки",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Опорная сандалия на штифты пьедестала",
+      "ok": true,
+      "blocked_mm3": 0.0
+    },
+    {
+      "joint": "Опорная стопа вниз в пьедестал",
+      "ok": true,
+      "blocked_mm3": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "code": "W03_cloud_base",
+      "file": "parts/W03_cloud_base_WHITE.stl",
+      "title_ru": "Облачный пьедестал (плоское дно Z=0)",
+      "color": "WHITE",
+      "order": 0,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 35228,
+      "volume_cm3": 38.112,
+      "mass_pla_g": 47.26,
+      "bbox_world_mm": [
+        72.9,
+        55.5,
+        21.35
+      ],
+      "bbox_print_mm": [
+        72.9,
+        55.5,
+        21.35
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "B02_pelvis",
+      "file": "parts/B02_pelvis_SKIN.stl",
+      "title_ru": "Таз с поясничным и бедренными D-штифтами",
+      "color": "SKIN",
+      "order": 1,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 3010,
+      "volume_cm3": 2.725,
+      "mass_pla_g": 3.38,
+      "bbox_world_mm": [
+        25.45,
+        18.23,
+        22.87
+      ],
+      "bbox_print_mm": [
+        25.45,
+        22.87,
+        18.23
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "W04_heel_wisp",
+      "file": "parts/W04_heel_wisp_WHITE.stl",
+      "title_ru": "Облачный вихрь-подпорка под правой пяткой",
+      "color": "WHITE",
+      "order": 1,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 15172,
+      "volume_cm3": 7.638,
+      "mass_pla_g": 9.47,
+      "bbox_world_mm": [
+        31.13,
+        31.06,
+        69.13
+      ],
+      "bbox_print_mm": [
+        31.13,
+        23.31,
+        70.18
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "B09_sandal_L",
+      "file": "parts/B09_sandal_L_STRAW.stl",
+      "title_ru": "Левая сандалия со штифтами в облако",
+      "color": "STRAW",
+      "order": 2,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 2886,
+      "volume_cm3": 0.209,
+      "mass_pla_g": 0.26,
+      "bbox_world_mm": [
+        11.01,
+        17.73,
+        7.6
+      ],
+      "bbox_print_mm": [
+        11.01,
+        17.73,
+        7.6
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "C02_shorts",
+      "file": "parts/C02_shorts_WHITE.stl",
+      "title_ru": "Пышные шорты с рваными зубчатыми краями",
+      "color": "WHITE",
+      "order": 2,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 42370,
+      "volume_cm3": 8.735,
+      "mass_pla_g": 10.83,
+      "bbox_world_mm": [
+        52.99,
+        45.91,
+        56.01
+      ],
+      "bbox_print_mm": [
+        52.99,
+        45.91,
+        56.01
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "B05_leg_R",
+      "file": "parts/B05_leg_R_SKIN.stl",
+      "title_ru": "Правая нога (высоко поднятое колено)",
+      "color": "SKIN",
+      "order": 3,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 11356,
+      "volume_cm3": 8.426,
+      "mass_pla_g": 10.45,
+      "bbox_world_mm": [
+        28.02,
+        38.05,
+        45.01
+      ],
+      "bbox_print_mm": [
+        36.22,
+        43.03,
+        37.39
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "B06_leg_L",
+      "file": "parts/B06_leg_L_SKIN.stl",
+      "title_ru": "Левая опорная нога со стопой",
+      "color": "SKIN",
+      "order": 3,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 11254,
+      "volume_cm3": 9.586,
+      "mass_pla_g": 11.89,
+      "bbox_world_mm": [
+        22.75,
+        24.56,
+        87.63
+      ],
+      "bbox_print_mm": [
+        22.75,
+        87.63,
+        24.56
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "B08_sandal_R",
+      "file": "parts/B08_sandal_R_STRAW.stl",
+      "title_ru": "Правая сандалия (протектор подошвы)",
+      "color": "STRAW",
+      "order": 4,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 2152,
+      "volume_cm3": 0.136,
+      "mass_pla_g": 0.17,
+      "bbox_world_mm": [
+        9.98,
+        12.44,
+        14.62
+      ],
+      "bbox_print_mm": [
+        9.98,
+        12.44,
+        14.62
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "B10_straps_R",
+      "file": "parts/B10_straps_R_BROWN.stl",
+      "title_ru": "Правый V-ремешок сандалии",
+      "color": "BROWN",
+      "order": 5,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 982,
+      "volume_cm3": 0.036,
+      "mass_pla_g": 0.04,
+      "bbox_world_mm": [
+        9.69,
+        7.16,
+        7.72
+      ],
+      "bbox_print_mm": [
+        9.69,
+        7.16,
+        7.72
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "B11_straps_L",
+      "file": "parts/B11_straps_L_BROWN.stl",
+      "title_ru": "Левый V-ремешок сандалии",
+      "color": "BROWN",
+      "order": 5,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1050,
+      "volume_cm3": 0.044,
+      "mass_pla_g": 0.05,
+      "bbox_world_mm": [
+        9.12,
+        9.04,
+        5.64
+      ],
+      "bbox_print_mm": [
+        9.12,
+        9.04,
+        5.64
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "B01_torso",
+      "file": "parts/B01_torso_SKIN.stl",
+      "title_ru": "Верх торса (пресс, грудные, шея со штифтом)",
+      "color": "SKIN",
+      "order": 6,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 12322,
+      "volume_cm3": 15.635,
+      "mass_pla_g": 19.39,
+      "bbox_world_mm": [
+        43.92,
+        18.89,
+        63.69
+      ],
+      "bbox_print_mm": [
+        43.92,
+        63.69,
+        18.89
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "B07_chest_scar",
+      "file": "parts/B07_chest_scar_SCAR.stl",
+      "title_ru": "Рваный Х-шрам на груди со стежками",
+      "color": "SCAR",
+      "order": 7,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 3428,
+      "volume_cm3": 0.064,
+      "mass_pla_g": 0.08,
+      "bbox_world_mm": [
+        16.66,
+        3.88,
+        14.93
+      ],
+      "bbox_print_mm": [
+        16.66,
+        14.93,
+        3.88
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "C01_shirt",
+      "file": "parts/C01_shirt_WHITE.stl",
+      "title_ru": "Открытая белая рубашка с лацканами и рукавами",
+      "color": "WHITE",
+      "order": 8,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 69182,
+      "volume_cm3": 4.942,
+      "mass_pla_g": 6.13,
+      "bbox_world_mm": [
+        58.37,
+        29.72,
+        46.32
+      ],
+      "bbox_print_mm": [
+        58.37,
+        46.32,
+        29.72
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "B03_arm_R",
+      "file": "parts/B03_arm_R_SKIN.stl",
+      "title_ru": "Правая рука с кулаком (фаланги и ногти)",
+      "color": "SKIN",
+      "order": 9,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 8660,
+      "volume_cm3": 1.948,
+      "mass_pla_g": 2.42,
+      "bbox_world_mm": [
+        17.43,
+        19.91,
+        26.89
+      ],
+      "bbox_print_mm": [
+        26.89,
+        19.91,
+        17.43
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "B04_arm_L",
+      "file": "parts/B04_arm_L_SKIN.stl",
+      "title_ru": "Левая рука с раскрытой пятернёй",
+      "color": "SKIN",
+      "order": 9,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 11720,
+      "volume_cm3": 2.135,
+      "mass_pla_g": 2.65,
+      "bbox_world_mm": [
+        27.18,
+        40.18,
+        26.47
+      ],
+      "bbox_print_mm": [
+        26.47,
+        40.18,
+        27.18
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "C03_sash_front",
+      "file": "parts/C03_sash_front_PURPLE.stl",
+      "title_ru": "Передняя половина фиолетового пояса",
+      "color": "PURPLE",
+      "order": 10,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1404,
+      "volume_cm3": 0.343,
+      "mass_pla_g": 0.43,
+      "bbox_world_mm": [
+        22.26,
+        15.07,
+        10.2
+      ],
+      "bbox_print_mm": [
+        22.26,
+        10.2,
+        15.07
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "C04_sash_back",
+      "file": "parts/C04_sash_back_PURPLE.stl",
+      "title_ru": "Задняя половина пояса с штифтом",
+      "color": "PURPLE",
+      "order": 10,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1698,
+      "volume_cm3": 0.821,
+      "mass_pla_g": 1.02,
+      "bbox_world_mm": [
+        43.0,
+        18.9,
+        10.2
+      ],
+      "bbox_print_mm": [
+        43.0,
+        10.2,
+        18.9
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "C05_knot",
+      "file": "parts/C05_knot_PURPLE.stl",
+      "title_ru": "Узел пояса на левом бедре",
+      "color": "PURPLE",
+      "order": 11,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 3564,
+      "volume_cm3": 0.164,
+      "mass_pla_g": 0.2,
+      "bbox_world_mm": [
+        6.43,
+        13.69,
+        15.33
+      ],
+      "bbox_print_mm": [
+        15.33,
+        13.69,
+        6.43
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "C06_tail_1",
+      "file": "parts/C06_tail_1_PURPLE.stl",
+      "title_ru": "Верхняя развевающаяся лента пояса",
+      "color": "PURPLE",
+      "order": 11,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 4544,
+      "volume_cm3": 0.766,
+      "mass_pla_g": 0.95,
+      "bbox_world_mm": [
+        36.85,
+        37.42,
+        28.31
+      ],
+      "bbox_print_mm": [
+        36.85,
+        28.31,
+        37.42
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "C07_tail_2",
+      "file": "parts/C07_tail_2_PURPLE.stl",
+      "title_ru": "Нижняя лента пояса",
+      "color": "PURPLE",
+      "order": 11,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 3482,
+      "volume_cm3": 0.526,
+      "mass_pla_g": 0.65,
+      "bbox_world_mm": [
+        15.7,
+        31.49,
+        33.72
+      ],
+      "bbox_print_mm": [
+        15.7,
+        33.72,
+        31.49
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "A03_hat_cord",
+      "file": "parts/A03_hat_cord_WHITE.stl",
+      "title_ru": "Белый витой шнур шляпы с бантом у горла",
+      "color": "WHITE",
+      "order": 12,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 4966,
+      "volume_cm3": 0.178,
+      "mass_pla_g": 0.22,
+      "bbox_world_mm": [
+        19.1,
+        26.08,
+        28.8
+      ],
+      "bbox_print_mm": [
+        19.1,
+        28.8,
+        26.08
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "C08_button_1",
+      "file": "parts/C08_button_1_GOLD.stl",
+      "title_ru": "Золотая пуговица рубашки №1",
+      "color": "GOLD",
+      "order": 12,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 554,
+      "volume_cm3": 0.004,
+      "mass_pla_g": 0.01,
+      "bbox_world_mm": [
+        2.2,
+        1.89,
+        2.55
+      ],
+      "bbox_print_mm": [
+        2.2,
+        1.89,
+        2.55
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "C09_button_2",
+      "file": "parts/C09_button_2_GOLD.stl",
+      "title_ru": "Золотая пуговица рубашки №2",
+      "color": "GOLD",
+      "order": 12,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 550,
+      "volume_cm3": 0.004,
+      "mass_pla_g": 0.01,
+      "bbox_world_mm": [
+        2.02,
+        2.09,
+        2.56
+      ],
+      "bbox_print_mm": [
+        2.02,
+        2.09,
+        2.56
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "C10_button_3",
+      "file": "parts/C10_button_3_GOLD.stl",
+      "title_ru": "Золотая пуговица рубашки №3",
+      "color": "GOLD",
+      "order": 12,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 540,
+      "volume_cm3": 0.004,
+      "mass_pla_g": 0.01,
+      "bbox_world_mm": [
+        2.34,
+        1.7,
+        2.57
+      ],
+      "bbox_print_mm": [
+        2.34,
+        1.7,
+        2.57
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "A01_hat_straw",
+      "file": "parts/A01_hat_straw_STRAW.stl",
+      "title_ru": "Соломенная шляпа (плетёные поля и тулья)",
+      "color": "STRAW",
+      "order": 13,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 9814,
+      "volume_cm3": 3.21,
+      "mass_pla_g": 3.98,
+      "bbox_world_mm": [
+        33.04,
+        14.56,
+        31.76
+      ],
+      "bbox_print_mm": [
+        33.04,
+        27.94,
+        19.88
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "A02_hat_band",
+      "file": "parts/A02_hat_band_RED.stl",
+      "title_ru": "Красная лента шляпы (надевается сверху тульи)",
+      "color": "RED",
+      "order": 14,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1368,
+      "volume_cm3": 0.1,
+      "mass_pla_g": 0.12,
+      "bbox_world_mm": [
+        19.87,
+        8.16,
+        19.72
+      ],
+      "bbox_print_mm": [
+        19.87,
+        18.24,
+        12.68
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H03_mouth",
+      "file": "parts/H03_mouth_MOUTH.stl",
+      "title_ru": "Задняя стенка ротовой полости",
+      "color": "MOUTH",
+      "order": 15,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 3418,
+      "volume_cm3": 0.252,
+      "mass_pla_g": 0.31,
+      "bbox_world_mm": [
+        15.97,
+        7.77,
+        10.36
+      ],
+      "bbox_print_mm": [
+        15.97,
+        10.36,
+        7.77
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H04_teeth_up",
+      "file": "parts/H04_teeth_up_WHITE.stl",
+      "title_ru": "Верхний ряд зубов",
+      "color": "WHITE",
+      "order": 16,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1430,
+      "volume_cm3": 0.066,
+      "mass_pla_g": 0.08,
+      "bbox_world_mm": [
+        15.96,
+        5.13,
+        4.28
+      ],
+      "bbox_print_mm": [
+        15.96,
+        4.28,
+        5.13
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H05_teeth_low",
+      "file": "parts/H05_teeth_low_WHITE.stl",
+      "title_ru": "Нижний ряд зубов",
+      "color": "WHITE",
+      "order": 17,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1370,
+      "volume_cm3": 0.06,
+      "mass_pla_g": 0.07,
+      "bbox_world_mm": [
+        15.87,
+        5.52,
+        9.28
+      ],
+      "bbox_print_mm": [
+        15.87,
+        9.28,
+        5.52
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H06_tongue",
+      "file": "parts/H06_tongue_PINK.stl",
+      "title_ru": "Язык",
+      "color": "PINK",
+      "order": 18,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1230,
+      "volume_cm3": 0.046,
+      "mass_pla_g": 0.06,
+      "bbox_world_mm": [
+        7.6,
+        5.26,
+        3.17
+      ],
+      "bbox_print_mm": [
+        7.6,
+        5.26,
+        3.17
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H07_brow_L",
+      "file": "parts/H07_brow_L_WHITE.stl",
+      "title_ru": "Спиральная бровь (левая)",
+      "color": "WHITE",
+      "order": 19,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1118,
+      "volume_cm3": 0.016,
+      "mass_pla_g": 0.02,
+      "bbox_world_mm": [
+        6.84,
+        2.51,
+        3.31
+      ],
+      "bbox_print_mm": [
+        6.84,
+        3.31,
+        2.51
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H08_brow_R",
+      "file": "parts/H08_brow_R_WHITE.stl",
+      "title_ru": "Спиральная бровь (правая)",
+      "color": "WHITE",
+      "order": 19,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1124,
+      "volume_cm3": 0.016,
+      "mass_pla_g": 0.02,
+      "bbox_world_mm": [
+        6.52,
+        3.51,
+        3.13
+      ],
+      "bbox_print_mm": [
+        6.52,
+        3.13,
+        3.51
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H09_eye_scar",
+      "file": "parts/H09_eye_scar_SCAR.stl",
+      "title_ru": "Шрам под левым глазом (2 стежка)",
+      "color": "SCAR",
+      "order": 19,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 558,
+      "volume_cm3": 0.001,
+      "mass_pla_g": 0.0,
+      "bbox_world_mm": [
+        2.76,
+        0.97,
+        1.52
+      ],
+      "bbox_print_mm": [
+        2.76,
+        1.52,
+        0.97
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H01_head",
+      "file": "parts/H01_head_SKIN.stl",
+      "title_ru": "Голова (череп с пазами лица и шеи)",
+      "color": "SKIN",
+      "order": 20,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 20434,
+      "volume_cm3": 5.916,
+      "mass_pla_g": 7.34,
+      "bbox_world_mm": [
+        25.99,
+        23.45,
+        31.26
+      ],
+      "bbox_print_mm": [
+        25.99,
+        31.26,
+        23.45
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H10_sclera_L",
+      "file": "parts/H10_sclera_L_WHITE.stl",
+      "title_ru": "Белок открытого глаза (L)",
+      "color": "WHITE",
+      "order": 21,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1802,
+      "volume_cm3": 0.035,
+      "mass_pla_g": 0.04,
+      "bbox_world_mm": [
+        5.28,
+        4.45,
+        4.93
+      ],
+      "bbox_print_mm": [
+        5.28,
+        4.93,
+        4.45
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H10_sclera_R",
+      "file": "parts/H10_sclera_R_WHITE.stl",
+      "title_ru": "Белок открытого глаза (R)",
+      "color": "WHITE",
+      "order": 21,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1802,
+      "volume_cm3": 0.035,
+      "mass_pla_g": 0.04,
+      "bbox_world_mm": [
+        5.19,
+        4.59,
+        4.91
+      ],
+      "bbox_print_mm": [
+        5.19,
+        4.91,
+        4.59
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H13_laughplug_L",
+      "file": "parts/H13_laughplug_L_SKIN.stl",
+      "title_ru": "Телесная заглушка смеющегося глаза (L)",
+      "color": "SKIN",
+      "order": 21,
+      "note": "Вариант «^ ^» вместо H10+H11+H12 (вместе с H14)",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1758,
+      "volume_cm3": 0.029,
+      "mass_pla_g": 0.04,
+      "bbox_world_mm": [
+        5.28,
+        4.34,
+        4.93
+      ],
+      "bbox_print_mm": [
+        5.28,
+        4.93,
+        4.34
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H13_laughplug_R",
+      "file": "parts/H13_laughplug_R_SKIN.stl",
+      "title_ru": "Телесная заглушка смеющегося глаза (R)",
+      "color": "SKIN",
+      "order": 21,
+      "note": "Вариант «^ ^» вместо H10+H11+H12 (вместе с H14)",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 1790,
+      "volume_cm3": 0.029,
+      "mass_pla_g": 0.04,
+      "bbox_world_mm": [
+        5.19,
+        4.52,
+        4.91
+      ],
+      "bbox_print_mm": [
+        5.19,
+        4.91,
+        4.52
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H11_iris_L",
+      "file": "parts/H11_iris_L_RED.stl",
+      "title_ru": "Красное кольцо Ники (L)",
+      "color": "RED",
+      "order": 22,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 638,
+      "volume_cm3": 0.002,
+      "mass_pla_g": 0.0,
+      "bbox_world_mm": [
+        3.94,
+        1.23,
+        3.85
+      ],
+      "bbox_print_mm": [
+        3.94,
+        3.85,
+        1.23
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H11_iris_R",
+      "file": "parts/H11_iris_R_RED.stl",
+      "title_ru": "Красное кольцо Ники (R)",
+      "color": "RED",
+      "order": 22,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 622,
+      "volume_cm3": 0.002,
+      "mass_pla_g": 0.0,
+      "bbox_world_mm": [
+        3.81,
+        1.47,
+        3.85
+      ],
+      "bbox_print_mm": [
+        3.81,
+        3.85,
+        1.47
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H12_pupil_L",
+      "file": "parts/H12_pupil_L_BLACK.stl",
+      "title_ru": "Зрачок (L)",
+      "color": "BLACK",
+      "order": 22,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 136,
+      "volume_cm3": 0.001,
+      "mass_pla_g": 0.0,
+      "bbox_world_mm": [
+        2.01,
+        0.78,
+        1.92
+      ],
+      "bbox_print_mm": [
+        2.01,
+        1.92,
+        0.78
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H12_pupil_R",
+      "file": "parts/H12_pupil_R_BLACK.stl",
+      "title_ru": "Зрачок (R)",
+      "color": "BLACK",
+      "order": 22,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 144,
+      "volume_cm3": 0.001,
+      "mass_pla_g": 0.0,
+      "bbox_world_mm": [
+        2.02,
+        0.93,
+        1.86
+      ],
+      "bbox_print_mm": [
+        2.02,
+        1.86,
+        0.93
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H14_laugharc_L",
+      "file": "parts/H14_laugharc_L_BLACK.stl",
+      "title_ru": "Чёрная дуга «^» смеющегося глаза (L)",
+      "color": "BLACK",
+      "order": 22,
+      "note": "Вклеивается в H13",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 306,
+      "volume_cm3": 0.003,
+      "mass_pla_g": 0.0,
+      "bbox_world_mm": [
+        4.45,
+        1.4,
+        2.22
+      ],
+      "bbox_print_mm": [
+        4.45,
+        2.22,
+        1.4
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H14_laugharc_R",
+      "file": "parts/H14_laugharc_R_BLACK.stl",
+      "title_ru": "Чёрная дуга «^» смеющегося глаза (R)",
+      "color": "BLACK",
+      "order": 22,
+      "note": "Вклеивается в H13",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 318,
+      "volume_cm3": 0.003,
+      "mass_pla_g": 0.0,
+      "bbox_world_mm": [
+        4.49,
+        1.72,
+        2.09
+      ],
+      "bbox_print_mm": [
+        4.49,
+        2.09,
+        1.72
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "H02_wig",
+      "file": "parts/H02_wig_WHITE.stl",
+      "title_ru": "Парик — пламя и спиральные завитки Ники",
+      "color": "WHITE",
+      "order": 23,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 87734,
+      "volume_cm3": 3.524,
+      "mass_pla_g": 4.37,
+      "bbox_world_mm": [
+        40.2,
+        27.05,
+        33.0
+      ],
+      "bbox_print_mm": [
+        40.2,
+        30.66,
+        37.33
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "W01_hagoromo_low",
+      "file": "parts/W01_hagoromo_low_WHITE.stl",
+      "title_ru": "Хагоромо — нижняя дуга за плечами с завитком",
+      "color": "WHITE",
+      "order": 24,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 21150,
+      "volume_cm3": 6.523,
+      "mass_pla_g": 8.09,
+      "bbox_world_mm": [
+        71.24,
+        22.27,
+        33.03
+      ],
+      "bbox_print_mm": [
+        71.24,
+        33.03,
+        22.27
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "code": "W02_hagoromo_high",
+      "file": "parts/W02_hagoromo_high_WHITE.stl",
+      "title_ru": "Хагоромо — верхняя петля над головой",
+      "color": "WHITE",
+      "order": 25,
+      "note": "",
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "stl_components": 1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "triangles": 41424,
+      "volume_cm3": 16.875,
+      "mass_pla_g": 20.92,
+      "bbox_world_mm": [
+        74.86,
+        26.24,
+        86.82
+      ],
+      "bbox_print_mm": [
+        74.86,
+        86.82,
+        26.24
+      ],
+      "fits_220x220x250": true
+    }
+  ],
+  "plates": [
+    {
+      "file": "plates/PLATE_BLACK_1.stl",
+      "color": "BLACK",
+      "index": 1,
+      "parts": [
+        "H14_laugharc_R",
+        "H14_laugharc_L",
+        "H12_pupil_R",
+        "H12_pupil_L"
+      ],
+      "triangles": 904,
+      "volume_cm3": 0.01,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 4,
+      "bbox_mm": [
+        27.97,
+        2.22,
+        1.72
+      ],
+      "min_mm": [
+        96.016,
+        108.889,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_BROWN_1.stl",
+      "color": "BROWN",
+      "index": 1,
+      "parts": [
+        "B10_straps_R",
+        "B11_straps_L"
+      ],
+      "triangles": 2032,
+      "volume_cm3": 0.08,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 2,
+      "bbox_mm": [
+        23.81,
+        9.04,
+        7.72
+      ],
+      "min_mm": [
+        98.097,
+        105.481,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_GOLD_1.stl",
+      "color": "GOLD",
+      "index": 1,
+      "parts": [
+        "C10_button_3",
+        "C08_button_1",
+        "C09_button_2"
+      ],
+      "triangles": 1644,
+      "volume_cm3": 0.01,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 3,
+      "bbox_mm": [
+        16.56,
+        2.09,
+        2.57
+      ],
+      "min_mm": [
+        101.721,
+        108.954,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_MOUTH_1.stl",
+      "color": "MOUTH",
+      "index": 1,
+      "parts": [
+        "H03_mouth"
+      ],
+      "triangles": 3418,
+      "volume_cm3": 0.25,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "bbox_mm": [
+        15.97,
+        10.36,
+        7.77
+      ],
+      "min_mm": [
+        102.014,
+        104.82,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_PINK_1.stl",
+      "color": "PINK",
+      "index": 1,
+      "parts": [
+        "H06_tongue"
+      ],
+      "triangles": 1230,
+      "volume_cm3": 0.05,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 1,
+      "bbox_mm": [
+        7.6,
+        5.26,
+        3.17
+      ],
+      "min_mm": [
+        106.202,
+        107.372,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_PURPLE_1.stl",
+      "color": "PURPLE",
+      "index": 1,
+      "parts": [
+        "C04_sash_back",
+        "C06_tail_1",
+        "C07_tail_2",
+        "C03_sash_front",
+        "C05_knot"
+      ],
+      "triangles": 14692,
+      "volume_cm3": 2.62,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 5,
+      "bbox_mm": [
+        153.15,
+        33.72,
+        37.42
+      ],
+      "min_mm": [
+        33.427,
+        93.142,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_RED_1.stl",
+      "color": "RED",
+      "index": 1,
+      "parts": [
+        "A02_hat_band",
+        "H11_iris_L",
+        "H11_iris_R"
+      ],
+      "triangles": 2628,
+      "volume_cm3": 0.1,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 3,
+      "bbox_mm": [
+        37.63,
+        18.24,
+        12.68
+      ],
+      "min_mm": [
+        91.183,
+        100.88,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_SCAR_1.stl",
+      "color": "SCAR",
+      "index": 1,
+      "parts": [
+        "B07_chest_scar",
+        "H09_eye_scar"
+      ],
+      "triangles": 3986,
+      "volume_cm3": 0.06,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 2,
+      "bbox_mm": [
+        24.42,
+        14.93,
+        3.88
+      ],
+      "min_mm": [
+        97.79,
+        102.534,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_SKIN_1.stl",
+      "color": "SKIN",
+      "index": 1,
+      "parts": [
+        "B01_torso",
+        "B04_arm_L",
+        "B03_arm_R",
+        "B02_pelvis"
+      ],
+      "triangles": 35712,
+      "volume_cm3": 22.44,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 4,
+      "bbox_mm": [
+        137.73,
+        63.69,
+        27.18
+      ],
+      "min_mm": [
+        41.135,
+        78.153,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_SKIN_2.stl",
+      "color": "SKIN",
+      "index": 2,
+      "parts": [
+        "B06_leg_L",
+        "B05_leg_R",
+        "H01_head",
+        "H13_laughplug_L",
+        "H13_laughplug_R"
+      ],
+      "triangles": 46590,
+      "volume_cm3": 23.99,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 5,
+      "bbox_mm": [
+        115.43,
+        87.63,
+        37.39
+      ],
+      "min_mm": [
+        52.284,
+        66.187,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_STRAW_1.stl",
+      "color": "STRAW",
+      "index": 1,
+      "parts": [
+        "A01_hat_straw",
+        "B09_sandal_L",
+        "B08_sandal_R"
+      ],
+      "triangles": 14852,
+      "volume_cm3": 3.55,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 3,
+      "bbox_mm": [
+        64.03,
+        27.94,
+        19.88
+      ],
+      "min_mm": [
+        77.985,
+        96.028,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_WHITE_1.stl",
+      "color": "WHITE",
+      "index": 1,
+      "parts": [
+        "W02_hagoromo_high",
+        "W03_cloud_base",
+        "W01_hagoromo_low",
+        "W04_heel_wisp"
+      ],
+      "triangles": 112974,
+      "volume_cm3": 69.15,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 4,
+      "bbox_mm": [
+        152.76,
+        124.86,
+        70.18
+      ],
+      "min_mm": [
+        33.62,
+        47.572,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_WHITE_2.stl",
+      "color": "WHITE",
+      "index": 2,
+      "parts": [
+        "C01_shirt",
+        "C02_shorts",
+        "H02_wig"
+      ],
+      "triangles": 199286,
+      "volume_cm3": 17.2,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 3,
+      "bbox_mm": [
+        161.56,
+        46.32,
+        56.01
+      ],
+      "min_mm": [
+        29.218,
+        86.842,
+        0.0
+      ]
+    },
+    {
+      "file": "plates/PLATE_WHITE_3.stl",
+      "color": "WHITE",
+      "index": 3,
+      "parts": [
+        "A03_hat_cord",
+        "H04_teeth_up",
+        "H05_teeth_low",
+        "H07_brow_L",
+        "H08_brow_R",
+        "H10_sclera_L",
+        "H10_sclera_R"
+      ],
+      "triangles": 13612,
+      "volume_cm3": 0.41,
+      "stl_welded_watertight": true,
+      "stl_welded_components": 7,
+      "bbox_mm": [
+        104.76,
+        28.8,
+        26.08
+      ],
+      "min_mm": [
+        57.618,
+        95.598,
+        0.0
+      ]
+    }
+  ]
+}
