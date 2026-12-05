@@ -1,0 +1,11 @@
+{
+  "job_id": "0000_selftest",
+  "claimed_utc": "2026-12-05T12:54:17+00:00",
+  "host": {
+    "os": "Linux 6.1.158+",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+    "logical_cores": 2,
+    "ram_gb": 3.8,
+    "blender": ""
+  }
+}
