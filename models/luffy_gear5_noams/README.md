@@ -136,11 +136,11 @@
 - `render_noams.py` — цветные рендеры сборки, взрыв-схемы и карты платформ.
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install numpy scipy scikit-image trimesh manifold3d networkx pillow fast-simplification
+python3 -m venv /tmp/luffy-venv
+/tmp/luffy-venv/bin/pip install numpy scipy scikit-image trimesh manifold3d networkx pillow fast-simplification
 cd models/luffy_gear5_noams
-../path/to/.venv/bin/python generate_noams.py   # ~1 минута: лепка, CSG, проверки, STL, GLB, ZIP
-../path/to/.venv/bin/python render_noams.py     # рендер preview.png, exploded.png, plates_preview.png
+/tmp/luffy-venv/bin/python generate_noams.py   # ~1 минута: лепка, CSG, проверки, STL, GLB, ZIP
+/tmp/luffy-venv/bin/python render_noams.py     # рендер preview.png, exploded.png, plates_preview.png
 ```
 
 Основные параметры:
