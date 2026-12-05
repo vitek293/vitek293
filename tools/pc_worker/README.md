@@ -92,6 +92,8 @@ python3 tools/pc_worker/jobctl.py submit \
 ```bash
 python3 tools/pc_worker/jobctl.py status
 python3 tools/pc_worker/jobctl.py collect --id 0001_pc_probe --dest /tmp/from_pc/0001_pc_probe
+# По желанию после скачивания — удалить тяжёлые чанки из Git (JSON-отчёты и лог останутся):
+python3 tools/pc_worker/jobctl.py clean --id 0001_pc_probe
 ```
 
 ### Соглашения внутри задачи

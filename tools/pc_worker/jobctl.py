@@ -189,6 +189,33 @@ def cmd_collect(a: argparse.Namespace) -> None:
         print("\n".join(done["log_tail"][-30:]))
 
 
+def cmd_clean(a: argparse.Namespace) -> None:
+    """Remove heavy input/output chunk binaries of a finished job, keeping JSON reports and log."""
+    import shutil
+    branch = current_branch()
+    sync_branch(branch)
+    jdir = REPO_ROOT / EXCHANGE_PREFIX / a.id
+    if not (jdir / "DONE.json").exists() and not a.force:
+        raise SystemExit(f"Job {a.id} is not DONE yet (use --force to cancel/remove chunks anyway).")
+    removed = 0
+    for sub in ("input", "output"):
+        p = jdir / sub
+        if p.exists():
+            removed += len(list(p.glob("*.bin")))
+            shutil.rmtree(p)
+    if (jdir / "CLAIMED.json").exists() and not (jdir / "DONE.json").exists():
+        (jdir / "CLAIMED.json").unlink()
+    if not (jdir / "DONE.json").exists() and a.force:
+        (jdir / "READY.json").unlink(missing_ok=True)
+    git("add", "-A", "--", str(jdir.relative_to(REPO_ROOT)))
+    if git("diff", "--cached", "--quiet", check=False).returncode == 0:
+        print("Nothing to clean.")
+        return
+    git("commit", "-m", f"compute: clean chunks for job {a.id}")
+    push_with_retry(branch)
+    print(f"[cleaned] {a.id}: removed {removed} chunk files (JSON reports kept).")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -211,6 +238,11 @@ def main() -> None:
     c.add_argument("--id", required=True)
     c.add_argument("--dest", required=True)
     c.set_defaults(func=cmd_collect)
+
+    cl = sub.add_parser("clean")
+    cl.add_argument("--id", required=True)
+    cl.add_argument("--force", action="store_true", help="Also cancel a queued/running job")
+    cl.set_defaults(func=cmd_clean)
 
     args = ap.parse_args()
     os.environ.setdefault("GIT_TERMINAL_PROMPT", "0")
