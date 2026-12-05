@@ -179,7 +179,7 @@ class Repo:
         rels = [str(p.relative_to(self.clone)).replace("\\", "/") for p in paths]
         for attempt in range(6):
             self.git("add", "-A", "--", *rels)
-            if not self.git("diff", "--cached", "--quiet", check=False).returncode:
+            if self.git("diff", "--cached", "--quiet", check=False).returncode != 0:
                 self.git("commit", "-m", message)
             r = self.git("push", "origin", f"HEAD:{self.branch}", check=False)
             if r.returncode == 0:
