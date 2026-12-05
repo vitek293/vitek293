@@ -1,0 +1,18 @@
+{
+  "job_id": "0000_selftest",
+  "created_utc": "2026-12-05T12:53:27+00:00",
+  "kind": "python",
+  "entry": "work/hello.py",
+  "blend": null,
+  "args": [
+    "ping"
+  ],
+  "timeout_sec": 7200,
+  "input_parts": [
+    "part_000.bin"
+  ],
+  "input_sha256": "bf81dbca9cff781cbb9d660e3614ddb008db2d0c689a29fce09e7b5350a0b954",
+  "payload_files": 1,
+  "payload_zip_mb": 0.0,
+  "notes_ru": "Loopback self-test"
+}
